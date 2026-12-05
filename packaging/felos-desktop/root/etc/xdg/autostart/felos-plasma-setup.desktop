@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS Plasma setup
+Exec=/usr/lib/felos/felos-plasma-setup
+OnlyShowIn=KDE;
+NoDisplay=true

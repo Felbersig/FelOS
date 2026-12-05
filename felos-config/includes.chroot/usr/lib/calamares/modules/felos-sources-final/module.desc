@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "felos-sources-final"
+interface:  "process"
+command:    "/usr/lib/felos/calamares/sources-final"
+timeout:    600

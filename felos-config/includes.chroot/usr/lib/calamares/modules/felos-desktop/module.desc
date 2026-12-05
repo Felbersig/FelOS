@@ -1,0 +1,5 @@
+---
+type:       "job"
+name:       "felos-desktop"
+interface:  "python"
+script:     "main.py"

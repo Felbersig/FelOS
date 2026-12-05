@@ -1,0 +1,17 @@
+# FelOS - firmware, drivers and VM guest support
+kali-linux-firmware
+firmware-intel-graphics
+firmware-misc-nonfree
+firmware-amd-graphics
+intel-microcode
+amd64-microcode
+intel-media-va-driver
+mesa-va-drivers
+mesa-vulkan-drivers
+libgl1-mesa-dri
+xserver-xorg-input-all
+xserver-xorg-video-all
+# hypervisors (harmless on bare metal, services only start inside a VM)
+virtualbox-guest-x11
+spice-vdagent
+qemu-guest-agent

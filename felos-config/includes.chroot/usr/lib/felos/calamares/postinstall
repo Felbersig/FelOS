@@ -1,0 +1,43 @@
+#!/bin/sh
+# Calamares job: FelOS post-install (runs on the live host, acts on the target).
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+[ -n "$CHROOT" ] || { echo "target not found"; exit 1; }
+echo "FelOS post-install in $CHROOT"
+
+# 1. the kernel was held in the live image: let the installed system update it
+for pkg in $(chroot "$CHROOT" apt-mark showhold 2>/dev/null); do
+    chroot "$CHROOT" apt-mark unhold "$pkg" >/dev/null
+done
+
+# 2. remove live-session-only pieces
+rm -f "$CHROOT/etc/polkit-1/rules.d/49-felos-live.rules"
+rm -f "$CHROOT/usr/share/applications/felos-install.desktop"
+rm -f "$CHROOT/etc/xdg/autostart/calamares-desktop-icon.desktop"
+rm -f "$CHROOT/usr/share/applications/calamares-install-debian.desktop"
+rm -rf "$CHROOT/etc/live" "$CHROOT/usr/lib/live/config/0031-felos-user-setup" "$CHROOT/lib/live/config/0031-felos-user-setup"
+
+# 3. default session: KDE Plasma if it was downloaded during the install
+SESSION=xfce
+if [ -f "$CHROOT/usr/share/xsessions/plasmax11.desktop" ]; then
+    SESSION=plasmax11
+elif [ -f "$CHROOT/usr/share/xsessions/plasma.desktop" ]; then
+    SESSION=plasma
+fi
+sed -i "s/^user-session=.*/user-session=$SESSION/" "$CHROOT/etc/lightdm/lightdm.conf.d/50-felos.conf"
+for home in "$CHROOT"/home/*; do
+    [ -d "$home" ] || continue
+    u=$(basename "$home")
+    mkdir -p "$CHROOT/var/lib/AccountsService/users"
+    printf '[User]\nSession=%s\nXSession=%s\nSystemAccount=false\n' "$SESSION" "$SESSION" \
+        > "$CHROOT/var/lib/AccountsService/users/$u"
+done
+echo "default session: $SESSION"
+
+# 4. GRUB: FelOS theme + detect the other systems (Kali kept on the disk)
+grep -q GRUB_DISABLE_OS_PROBER=false "$CHROOT/etc/default/grub" 2>/dev/null || \
+    echo 'GRUB_DISABLE_OS_PROBER=false' >> "$CHROOT/etc/default/grub"
+chroot "$CHROOT" update-grub || true
+
+# 5. Plymouth theme
+chroot "$CHROOT" plymouth-set-default-theme felos 2>/dev/null || true
+exit 0

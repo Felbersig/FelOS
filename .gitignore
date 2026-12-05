@@ -1,0 +1,9 @@
+.builder/
+out/
+work/
+__pycache__/
+*.pyc
+*.iso
+*.deb
+*.log
+id_ed25519*

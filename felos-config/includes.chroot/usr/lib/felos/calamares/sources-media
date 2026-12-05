@@ -1,0 +1,21 @@
+#!/bin/sh
+# Calamares job: use the package pool of the FelOS ISO as an APT source in the target
+# (offline install of grub-efi/grub-pc by bootloader-config).
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+[ -n "$CHROOT" ] || { echo "target not found"; exit 1; }
+DIST=kali-rolling
+MEDIUM_PATH=""
+for path in /run/live/medium /run/initramfs/live; do
+    if [ "$(mount | grep " $path " | cut -f3 -d" ")" = "$path" ]; then
+        MEDIUM_PATH=$path
+    fi
+done
+[ -n "$MEDIUM_PATH" ] || { echo "live medium not found, skipping"; exit 0; }
+[ -d "$MEDIUM_PATH/dists/$DIST" ] || DIST=$(ls "$MEDIUM_PATH/dists" 2>/dev/null | head -n1)
+mkdir -p "$CHROOT$MEDIUM_PATH"
+mount --bind "$MEDIUM_PATH" "$CHROOT$MEDIUM_PATH"
+echo "deb [trusted=yes] file:$MEDIUM_PATH $DIST main contrib non-free non-free-firmware" \
+    > "$CHROOT/etc/apt/sources.list.d/felos-live-media.list"
+# offline: only the medium is usable; ignore network errors for the mirror
+chroot "$CHROOT" apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=8 update || true
+exit 0

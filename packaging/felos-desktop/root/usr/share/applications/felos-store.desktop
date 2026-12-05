@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS Store
+GenericName=Software Manager
+Comment=Install apps in one click: browsers, media, office, development, games...
+Exec=felos-store
+Icon=felos-store
+Terminal=false
+Categories=System;PackageManager;GTK;
+Keywords=store;software;install;apps;apt;package;manager;
+StartupNotify=true

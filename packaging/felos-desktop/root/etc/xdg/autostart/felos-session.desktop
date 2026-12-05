@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS session
+Comment=Theme, compositor (glass effects) and floating dock
+Exec=felos-session
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-XFCE-Autostart-Override=true
+X-GNOME-Autostart-enabled=true

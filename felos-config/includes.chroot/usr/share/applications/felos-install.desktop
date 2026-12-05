@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install FelOS
+Comment=Install FelOS on this computer
+Exec=felos-install
+TryExec=calamares
+Icon=felos-install
+Terminal=false
+Categories=System;
+StartupNotify=true

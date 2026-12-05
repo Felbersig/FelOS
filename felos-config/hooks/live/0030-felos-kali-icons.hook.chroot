@@ -1,0 +1,22 @@
+#!/bin/sh
+# Borrow Kali's menu/category/tool icons (hicolor) without the 80 MB Flat-Remix
+# themes and wallpapers that kali-themes-common would pull in.
+set -e
+TMP=$(mktemp -d)
+cd "$TMP"
+if apt-get download kali-themes-common >/dev/null 2>&1; then
+    dpkg-deb -x kali-themes-common_*.deb root
+    if [ -d root/usr/share/icons/hicolor ]; then
+        cp -rn root/usr/share/icons/hicolor/. /usr/share/icons/hicolor/
+        echo "kali icons: $(find root/usr/share/icons/hicolor -name 'kali-*' | wc -l) copied"
+    fi
+    # kali-menu.svg (red variant) for menus that reference it
+    for f in root/usr/share/icons/Flat-Remix-Red-Dark/apps/scalable/kali-*.svg; do
+        [ -e "$f" ] && cp -n "$f" /usr/share/icons/hicolor/scalable/apps/ || true
+    done
+else
+    echo "WARNING: could not download kali-themes-common (icons for Kali menus will be missing)"
+fi
+cd /
+rm -rf "$TMP"
+gtk-update-icon-cache -f -q /usr/share/icons/hicolor 2>/dev/null || true

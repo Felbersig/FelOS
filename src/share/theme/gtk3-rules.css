@@ -1,0 +1,298 @@
+/* FelOS GTK3 theme rules - appended after the generated color header.
+ * Base: Adwaita dark (built into GTK3). Every accent-colored element of Adwaita is
+ * re-colored here, plus the glass surfaces (menus, popovers, tooltips, panel,
+ * whisker menu, notifications, login screen). */
+
+/* ------------------------------------------------------------------ base */
+* { outline-color: alpha(@felos_accent, 0.55); }
+
+window, .background { background-color: @felos_bg; color: @felos_fg; }
+.view, iconview, textview text, treeview.view { background-color: @felos_base; color: @felos_fg; }
+label.dim-label, .dim-label { color: @felos_muted; }
+
+*:link, link, button.link { color: @felos_accent_light; }
+*:link:visited, link:visited { color: @felos_accent; }
+*:link:hover, link:hover { color: shade(@felos_accent_light, 1.15); }
+
+/* ------------------------------------------------------------------ selection */
+*:selected, *:selected:focus, selection,
+.view:selected, .view:selected:focus, iconview:selected,
+textview text selection, entry selection, label selection, spinbutton selection,
+treeview.view:selected, treeview.view:selected:focus,
+row:selected, list row:selected, .sidebar row:selected, placessidebar row:selected,
+calendar:selected, flowboxchild:selected {
+    background-color: @felos_accent;
+    color: @felos_accent_fg;
+}
+treeview.view:selected:backdrop, row:selected:backdrop, iconview:selected:backdrop {
+    background-color: alpha(@felos_accent, 0.55);
+    color: @felos_accent_fg;
+}
+treeview.view:hover, row:hover:not(:selected) { background-color: alpha(@felos_accent, 0.10); }
+placessidebar, .sidebar { background-color: @felos_bg_alt; }
+
+/* ------------------------------------------------------------------ buttons */
+button {
+    background-image: none;
+    background-color: @felos_surface;
+    border-color: @felos_border;
+    box-shadow: none;
+    text-shadow: none;
+    color: @felos_fg;
+    border-radius: 6px;
+}
+button:hover { background-color: @felos_surface_hover; border-color: alpha(@felos_accent, 0.45); }
+button:active, button:checked { background-color: @felos_accent_dark; border-color: @felos_accent; color: #FFFFFF; }
+button:disabled { background-color: alpha(@felos_surface, 0.5); color: @felos_muted; }
+button.flat, button.flat:backdrop { background-color: transparent; border-color: transparent; }
+button.flat:hover { background-color: alpha(@felos_accent, 0.14); }
+button.suggested-action, button.default:focus,
+button.suggested-action:backdrop, button.suggested-action:focus {
+    background-image: none;
+    background-color: @felos_accent; border-color: @felos_accent_dark; color: @felos_accent_fg;
+    text-shadow: none; box-shadow: none;
+}
+button.suggested-action:hover { background-image: none; background-color: @felos_accent_light; }
+button.suggested-action:active, button.suggested-action:checked { background-image: none; background-color: @felos_accent_dark; }
+button.suggested-action:disabled { background-image: none; background-color: alpha(@felos_accent, 0.35); }
+button.destructive-action, button.destructive-action:backdrop {
+    background-image: none; background-color: #C0292F; border-color: #8E1D22; color: #FFFFFF;
+}
+button:focus { box-shadow: inset 0 0 0 1px alpha(@felos_accent, 0.6); }
+
+/* ------------------------------------------------------------------ entries */
+entry, spinbutton:not(.vertical) {
+    background-image: none;
+    background-color: @felos_base;
+    border-color: @felos_border;
+    color: @felos_fg;
+    box-shadow: none;
+    border-radius: 6px;
+}
+entry:focus, spinbutton:focus:not(.vertical) {
+    border-color: @felos_accent;
+    box-shadow: inset 0 0 0 1px @felos_accent;
+}
+entry progress { border-color: @felos_accent; }
+
+/* ------------------------------------------------------------------ toggles */
+switch { background-color: @felos_surface; border-color: @felos_border; background-image: none; }
+switch:checked { background-color: @felos_accent; border-color: @felos_accent_dark; }
+switch slider { background-image: none; background-color: #E8E2E5; border-color: @felos_border; }
+
+check:checked, radio:checked, check:indeterminate, radio:indeterminate,
+checkbutton check:checked, radiobutton radio:checked,
+treeview.view check:checked, treeview.view radio:checked {
+    background-image: image(@felos_accent);
+    border-color: @felos_accent_dark;
+    color: @felos_accent_fg;
+}
+check:checked:hover, radio:checked:hover { background-image: image(@felos_accent_light); }
+
+/* ------------------------------------------------------------------ ranges */
+scale highlight, scale fill, progressbar progress, levelbar block.filled.low,
+levelbar block.filled.high, levelbar block.filled {
+    background-image: none;
+    background-color: @felos_accent;
+    border-color: @felos_accent;
+}
+scale slider { background-image: none; background-color: #ECE6E9; border-color: @felos_accent_dark; }
+scale slider:hover { background-color: #FFFFFF; }
+progressbar trough, scale trough { background-color: @felos_surface; border-color: @felos_border; }
+spinner { color: @felos_accent; }
+
+/* ------------------------------------------------------------------ notebook / headers */
+notebook > header { background-color: @felos_bg_alt; border-color: @felos_border; }
+notebook > header > tabs > tab:checked { box-shadow: inset 0 -3px @felos_accent; color: @felos_fg; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -3px @felos_accent; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 3px @felos_accent; }
+notebook > header > tabs > tab:hover { box-shadow: inset 0 -3px alpha(@felos_accent, 0.4); }
+headerbar, .titlebar {
+    background-image: none;
+    background-color: @felos_titlebar;
+    border-color: @felos_border;
+    box-shadow: inset 0 1px alpha(@felos_accent, 0.35);
+}
+headerbar:backdrop, .titlebar:backdrop { background-color: @felos_bg; box-shadow: none; }
+stackswitcher button:checked, .linked button:checked { background-color: @felos_accent_dark; }
+
+/* ------------------------------------------------------------------ scrollbars */
+scrollbar slider { background-color: alpha(@felos_fg, 0.30); border-radius: 8px; min-width: 6px; min-height: 6px; }
+scrollbar slider:hover { background-color: alpha(@felos_accent, 0.75); }
+scrollbar slider:active { background-color: @felos_accent; }
+scrollbar { background-color: transparent; border-color: transparent; }
+
+/* ------------------------------------------------------------------ glass: menus, popovers, tooltips */
+menu, .menu, .context-menu, .csd menu, .csd .menu, .csd .context-menu {
+    background-color: @felos_glass_menu;
+    border: 1px solid alpha(@felos_accent, 0.25);
+    border-radius: 10px;
+    padding: 6px 0;
+}
+menu menuitem, .menu menuitem { padding: 6px 12px; border-radius: 6px; margin: 0 6px; color: @felos_fg; }
+menu menuitem:hover, .menu menuitem:hover { background-color: @felos_accent; color: @felos_accent_fg; }
+menu menuitem:disabled { color: @felos_muted; }
+menu separator { background-color: alpha(@felos_fg, 0.08); margin: 4px 10px; }
+menubar > menuitem:hover { box-shadow: inset 0 -3px @felos_accent; color: @felos_fg; }
+menuitem check:checked, menuitem radio:checked { background-image: none; color: @felos_accent_fg; }
+
+popover, popover.background {
+    background-color: @felos_glass_menu;
+    border: 1px solid alpha(@felos_accent, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px alpha(#000000, 0.45);
+}
+popover modelbutton:hover { background-color: @felos_accent; color: @felos_accent_fg; }
+
+tooltip, tooltip.background, .tooltip {
+    background-color: @felos_glass_tooltip;
+    border: 1px solid alpha(@felos_accent, 0.35);
+    border-radius: 8px;
+    color: @felos_fg;
+    text-shadow: none;
+}
+tooltip * { color: @felos_fg; }
+
+/* ------------------------------------------------------------------ dialogs / misc */
+.osd, .app-notification { background-color: @felos_glass_menu; border-radius: 10px; }
+infobar.info > revealer > box { background-color: alpha(@felos_accent, 0.25); }
+infobar.warning > revealer > box { background-color: #8A5A06; }
+infobar.error > revealer > box { background-color: #8E1D22; }
+paned > separator { background-color: @felos_border; }
+separator { background-color: @felos_border; }
+frame > border, .frame { border-color: @felos_border; }
+calendar { background-color: @felos_base; }
+calendar.header { border-color: @felos_border; }
+
+/* ------------------------------------------------------------------ Xfce panel (bar + dock) */
+.xfce4-panel { color: @felos_fg; font-weight: 500; }
+.xfce4-panel button, .xfce4-panel .toggle, .xfce4-panel togglebutton {
+    background-color: transparent;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    color: @felos_fg;
+    padding: 1px 6px;
+}
+.xfce4-panel button:hover, .xfce4-panel togglebutton:hover {
+    background-color: alpha(@felos_accent, 0.22);
+}
+.xfce4-panel button:checked, .xfce4-panel togglebutton:checked {
+    background-color: alpha(@felos_accent, 0.38);
+    box-shadow: inset 0 -2px @felos_accent;
+}
+#tasklist-button:checked { box-shadow: inset 0 -2px @felos_accent; }
+#whiskermenu-button { padding: 1px 8px; }
+#whiskermenu-button:hover, #whiskermenu-button:checked { background-color: @felos_accent; color: @felos_accent_fg; }
+.xfce4-panel .xfce4-pager-plugin button:checked { background-color: @felos_accent; }
+#clock-button, .xfce4-panel #clock-button { font-weight: 600; }
+
+/* Whisker menu (glass) */
+#whiskermenu-window, #whiskermenu-window > * {
+    background-color: @felos_glass_menu;
+}
+#whiskermenu-window { border: 1px solid alpha(@felos_accent, 0.30); border-radius: 12px; }
+#whiskermenu-window entry { background-color: alpha(@felos_base, 0.8); border-radius: 8px; }
+#whiskermenu-window treeview, #whiskermenu-window iconview, #whiskermenu-window scrolledwindow {
+    background-color: transparent;
+}
+#whiskermenu-window treeview:hover, #whiskermenu-window iconview:hover { background-color: alpha(@felos_accent, 0.18); }
+#whiskermenu-window treeview:selected, #whiskermenu-window iconview:selected { background-color: @felos_accent; }
+#whiskermenu-window button { background-color: transparent; border: none; }
+#whiskermenu-window button:hover, #whiskermenu-window button:checked {
+    background-color: alpha(@felos_accent, 0.30);
+}
+
+/* Whisker command buttons (lock, restart, power...) */
+#whiskermenu-window button.flat, #whiskermenu-window .commands button {
+    border-radius: 8px; padding: 4px; min-width: 28px; min-height: 28px;
+}
+
+/* Logout / shutdown dialog (xfce4-session) */
+.xfsm-logout-dialog, .xfsm-logout-dialog.background {
+    background-color: @felos_glass_menu;
+    border: 1px solid alpha(@felos_accent, 0.40);
+    border-radius: 16px;
+    padding: 6px;
+}
+.xfsm-logout-label { font-size: 13pt; font-weight: 700; color: @felos_fg; }
+.xfsm-logout-buttons button {
+    background-image: none;
+    background-color: alpha(@felos_surface, 0.70);
+    border: 1px solid @felos_border;
+    border-radius: 14px;
+    padding: 14px 10px;
+    margin: 4px;
+    min-width: 108px;
+    color: @felos_fg;
+}
+.xfsm-logout-buttons button:hover, .xfsm-logout-buttons button:focus {
+    background-color: alpha(@felos_accent, 0.18);
+    border-color: @felos_accent;
+}
+.xfsm-logout-dialog button.flat, .xfsm-logout-dialog .dialog-action-area button {
+    border-radius: 10px; padding: 6px 18px;
+}
+
+/* Notifications */
+#XfceNotifyWindow {
+    background-color: @felos_glass_menu;
+    border: 1px solid alpha(@felos_accent, 0.35);
+    border-radius: 12px;
+    color: @felos_fg;
+}
+#XfceNotifyWindow #summary { font-weight: 700; color: @felos_fg; }
+#XfceNotifyWindow #body { color: @felos_muted; }
+#XfceNotifyWindow progressbar progress { background-color: @felos_accent; }
+#XfceNotifyWindow button { background-color: alpha(@felos_accent, 0.25); }
+
+/* ------------------------------------------------------------------ LightDM GTK greeter */
+#panel_window {
+    background-color: @felos_glass_panel;
+    color: @felos_fg;
+    font-weight: 600;
+    box-shadow: inset 0 -1px alpha(@felos_accent, 0.35);
+}
+#panel_window menubar menuitem:hover { background-color: alpha(@felos_accent, 0.3); }
+#login_window, #restart_dialog, #shutdown_dialog {
+    background-color: @felos_glass_menu;
+    border: 1px solid alpha(@felos_accent, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px alpha(#000000, 0.6);
+    padding: 12px;
+}
+#login_window #content_frame { background-color: transparent; padding: 18px 28px; }
+#login_window #buttonbox_frame { background-color: transparent; border-top: 1px solid alpha(@felos_fg, 0.08); padding: 10px 28px; }
+#login_window entry { background-color: alpha(@felos_base, 0.85); min-height: 34px; }
+#login_window #login_button, #login_window button.suggested-action {
+    background-color: @felos_accent; color: @felos_accent_fg; border: none; min-height: 32px; padding: 0 22px;
+}
+#login_window #greeter_infobar { border-radius: 8px; }
+
+/* ------------------------------------------------------------------ Thunar / misc apps */
+.thunar toolbar { background-color: @felos_bg; }
+.thunar .standard-view .view:selected { background-color: @felos_accent; }
+#FelOSHero { background-color: @felos_bg_alt; }
+.felos-accent { color: @felos_accent; }
+.felos-card {
+    background-color: @felos_surface;
+    border: 1px solid @felos_border;
+    border-radius: 12px;
+    padding: 12px;
+}
+.felos-card:hover { border-color: alpha(@felos_accent, 0.6); }
+.felos-badge {
+    background-color: alpha(@felos_accent, 0.22);
+    color: @felos_accent_light;
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 85%;
+    font-weight: 700;
+}
+.felos-badge.installed { background-color: alpha(#2EBD6B, 0.22); color: #5BE39A; }
+.felos-title { font-size: 150%; font-weight: 800; }
+.felos-subtitle { color: @felos_muted; }
+.felos-sidebar { background-color: @felos_bg_alt; border-right: 1px solid @felos_border; }
+.felos-sidebar row { padding: 8px 10px; border-radius: 8px; margin: 1px 6px; }
+.felos-swatch { border-radius: 8px; min-width: 34px; min-height: 34px; border: 2px solid transparent; }
+.felos-swatch:checked { border-color: #FFFFFF; }

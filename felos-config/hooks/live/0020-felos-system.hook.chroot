@@ -1,0 +1,65 @@
+#!/bin/sh
+# FelOS system defaults: locale, keyboard, shell, apt, initramfs.
+set -e
+
+# Live-config scripts live in /usr/lib/live/config; make sure /lib is merged
+if [ ! -h /lib ] && [ -d /usr/lib/live/config ]; then
+    mkdir -p /lib/live/config
+    cp -a /usr/lib/live/config/* /lib/live/config/
+fi
+
+# Locale en_US.UTF-8 + fr_FR (for formats if wanted)
+sed -i -e 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' -e 's/^# *\(fr_FR.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+locale-gen
+update-locale LANG=en_US.UTF-8
+
+# Time zone Europe/Paris. live-config's tzdata component reconfigures tzdata from
+# debconf (recent tzdata ignores /etc/timezone), so preseed debconf too.
+ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime
+echo Europe/Paris > /etc/timezone
+debconf-set-selections <<'EOF'
+tzdata tzdata/Areas select Europe
+tzdata tzdata/Zones/Europe select Paris
+EOF
+
+# AZERTY keyboard for console and X
+cat > /etc/default/keyboard <<'EOF'
+XKBMODEL="pc105"
+XKBLAYOUT="fr"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKSPACE="guess"
+EOF
+
+# zsh for new users
+sed -i 's|^DSHELL=.*|DSHELL=/usr/bin/zsh|' /etc/adduser.conf || true
+grep -q '^DSHELL=' /etc/adduser.conf || echo 'DSHELL=/usr/bin/zsh' >> /etc/adduser.conf
+sed -i 's|^SHELL=.*|SHELL=/usr/bin/zsh|' /etc/default/useradd || true
+
+# Kitty as default terminal
+update-alternatives --set x-terminal-emulator /usr/bin/kitty 2>/dev/null || true
+
+# Keep the installed system light when FelOS Tools installs things: recommends ON
+# (tools often need them), but never pull docs automatically.
+cat > /etc/apt/apt.conf.d/90felos <<'EOF'
+APT::Install-Recommends "true";
+APT::Install-Suggests "false";
+EOF
+
+# Kali menu: build the categorized menu entries for installed tools
+if command -v update-kali-menu >/dev/null 2>&1; then
+    update-kali-menu || true
+fi
+
+# Default browser
+update-alternatives --set x-www-browser /usr/bin/firefox-esr 2>/dev/null || true
+
+# LightDM is the display manager
+echo /usr/sbin/lightdm > /etc/X11/default-display-manager
+systemctl enable lightdm 2>/dev/null || true
+systemctl set-default graphical.target 2>/dev/null || true
+
+# Allow VirtualBox shared folders etc. for future users
+for g in vboxsf wireshark kaboxer; do getent group "$g" >/dev/null || addgroup --system "$g" >/dev/null 2>&1 || true; done
+sed -i 's/^#\?EXTRA_GROUPS=.*/EXTRA_GROUPS="audio cdrom dialout floppy video plugdev netdev bluetooth scanner wireshark vboxsf adm"/' /etc/adduser.conf
+sed -i 's/^#\?ADD_EXTRA_GROUPS=.*/ADD_EXTRA_GROUPS=1/' /etc/adduser.conf

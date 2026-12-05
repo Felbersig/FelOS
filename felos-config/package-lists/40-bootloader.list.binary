@@ -1,0 +1,6 @@
+# Packages copied to the ISO pool so Calamares can install GRUB offline (UEFI).
+# grub-pc (legacy BIOS) conflicts with grub-efi-amd64 in a single apt run, so it is
+# not pooled: a BIOS install fetches it from the Kali mirror (internet needed).
+grub-efi
+grub-efi-amd64
+efibootmgr

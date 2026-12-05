@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS Super key
+Comment=Tap Super alone to open the menu
+Exec=xcape -e "Super_L=Alt_L|F1"
+OnlyShowIn=XFCE;
+NoDisplay=true

@@ -1,0 +1,6 @@
+---
+type:       "job"
+name:       "felos-postinstall"
+interface:  "process"
+command:    "/usr/lib/felos/calamares/postinstall"
+timeout:    1800

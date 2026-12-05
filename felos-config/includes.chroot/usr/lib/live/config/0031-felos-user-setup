@@ -1,0 +1,57 @@
+#!/bin/sh
+# FelOS live user: password "felos", zsh, extra groups, passwordless polkit (live only).
+
+[ -e /var/lib/live/config/felos-user-setup ] && exit 0
+
+USER_NAME=${LIVE_USERNAME:-felos}
+id "$USER_NAME" >/dev/null 2>&1 || exit 0
+
+echo "$USER_NAME:felos" | chpasswd
+
+if [ -x /usr/bin/zsh ]; then
+    chsh --shell /usr/bin/zsh "$USER_NAME"
+fi
+
+for grp in adm dialout wireshark vboxsf sudo netdev bluetooth; do
+    getent group "$grp" >/dev/null && usermod -a -G "$grp" "$USER_NAME"
+done
+
+# Live session only: let the live user administrate without password prompts
+install -d -m 0755 /etc/polkit-1/rules.d
+cat > /etc/polkit-1/rules.d/49-felos-live.rules <<EOF
+polkit.addRule(function(action, subject) {
+    if (subject.user == "$USER_NAME") { return polkit.Result.YES; }
+});
+EOF
+
+# Live session: no screen locking / blanking (nobody wants to type the live password)
+HOME_DIR=$(getent passwd "$USER_NAME" | cut -d: -f6)
+XML="$HOME_DIR/.config/xfce4/xfconf/xfce-perchannel-xml"
+mkdir -p "$XML"
+cat > "$XML/xfce4-screensaver.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-screensaver" version="1.0">
+  <property name="saver" type="empty">
+    <property name="enabled" type="bool" value="false"/>
+    <property name="idle-activation" type="empty"><property name="enabled" type="bool" value="false"/></property>
+  </property>
+  <property name="lock" type="empty"><property name="enabled" type="bool" value="false"/></property>
+</channel>
+EOF
+cat > "$XML/xfce4-power-manager.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-power-manager" version="1.0">
+  <property name="xfce4-power-manager" type="empty">
+    <property name="dpms-enabled" type="bool" value="false"/>
+    <property name="blank-on-ac" type="int" value="0"/>
+    <property name="lock-screen-suspend-hibernate" type="bool" value="false"/>
+  </property>
+</channel>
+EOF
+chown -R "$USER_NAME:$USER_NAME" "$HOME_DIR/.config"
+
+# Marker read by FelOS apps (shows the "Install FelOS" entries)
+touch /run/felos-live 2>/dev/null || true
+
+mkdir -p /var/lib/live/config
+touch /var/lib/live/config/felos-user-setup

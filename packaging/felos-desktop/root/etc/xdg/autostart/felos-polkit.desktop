@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS authentication agent
+Comment=PolicyKit password prompts
+Exec=/usr/libexec/polkit-mate-authentication-agent-1
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-AutoRestart=true

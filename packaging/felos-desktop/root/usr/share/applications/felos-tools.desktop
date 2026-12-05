@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS Tools
+GenericName=Security tools installer
+Comment=Install cyber security tools by packs (network, web, wireless, AD, OSINT...)
+Exec=felos-tools --gui
+Icon=felos-tools
+Terminal=false
+Categories=System;Settings;PackageManager;
+Keywords=install;tools;kali;pentest;packs;apt;
+StartupNotify=true

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FelOS logo — feline triangle. Colors are placeholders replaced by felos-theme:
+     @ACCENT@ = #FA1E4E (red), @ACCENT_DARK@ = #5E0B20 (bordeaux), @EYES@ = #09080B -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="felos-tri"><polygon points="20,34 180,34 100,172"/></clipPath>
+  </defs>
+  <g clip-path="url(#felos-tri)">
+    <polygon points="20,34 180,34 100,172" fill="#5E0B20"/>
+    <g fill="#FA1E4E">
+      <rect x="0" y="34" width="124" height="19"/>
+      <polygon points="0,34 42,34 122,172 0,172"/>
+      <rect x="0" y="78" width="110" height="16"/>
+    </g>
+  </g>
+  <g fill="#09080B">
+    <polygon points="65,59 89,59 85,70 69,70"/>
+    <polygon points="111,59 135,59 131,70 115,70"/>
+    <polygon points="88,100 112,100 100,114"/>
+  </g>
+</svg>

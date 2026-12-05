@@ -1,0 +1,9 @@
+#!/bin/sh
+# Rename live-build's generic "Live system" boot entries to FelOS.
+for f in boot/grub/grub.cfg isolinux/live.cfg isolinux/menu.cfg; do
+    [ -f "$f" ] || continue
+    sed -i -e 's/Live system (amd64 fail-safe mode)/FelOS live (fail-safe graphics)/g' \
+           -e 's/Live system (amd64)/FelOS live/g' \
+           -e 's/Live system (\([^)]*\))/FelOS live (\1)/g' \
+           -e 's/"Live system"/"FelOS live"/g' "$f"
+done

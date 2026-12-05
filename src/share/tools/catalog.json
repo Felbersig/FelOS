@@ -1,0 +1,2003 @@
+{
+ "version": 1,
+ "packs": [
+  {
+   "id": "essentials",
+   "name": "Essentials",
+   "icon": "kali-reconnaissance",
+   "description": "The everyday pentest kit: scanning, web, passwords, exploitation, AD basics.",
+   "kali_meta": null,
+   "tools": [
+    "nmap",
+    "netcat-traditional",
+    "ncat",
+    "socat",
+    "wireshark",
+    "tcpdump",
+    "whois",
+    "gobuster",
+    "ffuf",
+    "feroxbuster",
+    "sqlmap",
+    "hydra",
+    "john",
+    "hashcat",
+    "burpsuite",
+    "metasploit-framework",
+    "exploitdb",
+    "nikto",
+    "whatweb",
+    "wfuzz",
+    "dirb",
+    "enum4linux-ng",
+    "smbclient",
+    "smbmap",
+    "netexec",
+    "impacket-scripts",
+    "responder",
+    "evil-winrm",
+    "proxychains4",
+    "seclists",
+    "wordlists",
+    "cewl",
+    "crunch",
+    "libimage-exiftool-perl",
+    "binwalk",
+    "python3-pwntools",
+    "gdb"
+   ]
+  },
+  {
+   "id": "network",
+   "name": "Network & Recon",
+   "icon": "kali-network-service-discovery",
+   "description": "Host discovery, port scanning, DNS and network services enumeration, pivoting.",
+   "kali_meta": "kali-tools-information-gathering",
+   "tools": [
+    "nmap",
+    "masscan",
+    "rustscan",
+    "netdiscover",
+    "arp-scan",
+    "nbtscan",
+    "fping",
+    "hping3",
+    "zmap",
+    "dnsrecon",
+    "dnsenum",
+    "fierce",
+    "dnsx",
+    "traceroute",
+    "mtr-tiny",
+    "iperf3",
+    "ncat",
+    "socat",
+    "netcat-traditional",
+    "tcpdump",
+    "wireshark",
+    "tshark",
+    "onesixtyone",
+    "snmpcheck",
+    "smtp-user-enum",
+    "ike-scan",
+    "sslscan",
+    "ssh-audit",
+    "autorecon",
+    "enum4linux-ng",
+    "proxychains4",
+    "sshuttle",
+    "chisel",
+    "ligolo-ng",
+    "macchanger"
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Web Applications",
+   "icon": "kali-web-scanning",
+   "description": "Proxies, scanners, fuzzers, CMS scanners and crawlers for web app testing.",
+   "kali_meta": "kali-tools-web",
+   "tools": [
+    "burpsuite",
+    "zaproxy",
+    "caido",
+    "sqlmap",
+    "nikto",
+    "gobuster",
+    "ffuf",
+    "feroxbuster",
+    "dirb",
+    "dirsearch",
+    "wfuzz",
+    "whatweb",
+    "wpscan",
+    "nuclei",
+    "httpx-toolkit",
+    "subfinder",
+    "amass",
+    "commix",
+    "xsser",
+    "wafw00f",
+    "sslscan",
+    "sslyze",
+    "testssl.sh",
+    "arjun",
+    "katana",
+    "cewl",
+    "joomscan",
+    "cmseek",
+    "skipfish",
+    "davtest",
+    "cadaver",
+    "hakrawler",
+    "seclists"
+   ]
+  },
+  {
+   "id": "wireless",
+   "name": "Wireless & Bluetooth",
+   "icon": "kali-wifi",
+   "description": "Wi-Fi auditing (WPA/WPS/handshakes/PMKID), rogue APs and Bluetooth tools.",
+   "kali_meta": "kali-tools-wireless",
+   "tools": [
+    "aircrack-ng",
+    "wifite",
+    "reaver",
+    "bully",
+    "pixiewps",
+    "hcxtools",
+    "hcxdumptool",
+    "kismet",
+    "mdk4",
+    "mdk3",
+    "cowpatty",
+    "fern-wifi-cracker",
+    "airgeddon",
+    "eaphammer",
+    "hostapd-wpe",
+    "spooftooph",
+    "bluelog",
+    "btscanner",
+    "crackle",
+    "iw",
+    "wireless-tools",
+    "macchanger"
+   ]
+  },
+  {
+   "id": "passwords",
+   "name": "Passwords",
+   "icon": "kali-password-cracking",
+   "description": "Hash cracking, online brute force, wordlist generation and hash identification.",
+   "kali_meta": "kali-tools-passwords",
+   "tools": [
+    "john",
+    "hashcat",
+    "hydra",
+    "medusa",
+    "ncrack",
+    "patator",
+    "cewl",
+    "crunch",
+    "hashid",
+    "hash-identifier",
+    "name-that-hash",
+    "ophcrack",
+    "rainbowcrack",
+    "chntpw",
+    "samdump2",
+    "wordlists",
+    "seclists",
+    "hashcat-utils",
+    "thc-pptp-bruter"
+   ]
+  },
+  {
+   "id": "exploitation",
+   "name": "Exploitation",
+   "icon": "kali-execution",
+   "description": "Exploit frameworks, exploit databases and payload generators.",
+   "kali_meta": "kali-tools-exploitation",
+   "tools": [
+    "metasploit-framework",
+    "exploitdb",
+    "sqlmap",
+    "beef-xss",
+    "set",
+    "routersploit",
+    "commix",
+    "msfpc",
+    "armitage"
+   ]
+  },
+  {
+   "id": "activedirectory",
+   "name": "Active Directory & Windows",
+   "icon": "kali-active-directory",
+   "description": "Enumerate and attack AD: SMB/LDAP/Kerberos, BloodHound, relays, PEAS, Windows binaries.",
+   "kali_meta": "kali-tools-windows-resources",
+   "tools": [
+    "netexec",
+    "impacket-scripts",
+    "python3-impacket",
+    "bloodhound",
+    "bloodhound.py",
+    "responder",
+    "evil-winrm",
+    "enum4linux-ng",
+    "smbmap",
+    "smbclient",
+    "ldap-utils",
+    "certipy-ad",
+    "coercer",
+    "mimikatz",
+    "powersploit",
+    "python3-ldapdomaindump",
+    "mitm6",
+    "bloodyad",
+    "nishang",
+    "peass",
+    "windows-binaries",
+    "sharphound",
+    "krb5-user"
+   ]
+  },
+  {
+   "id": "osint",
+   "name": "OSINT",
+   "icon": "kali-identity-information",
+   "description": "Open-source intelligence: people, domains, emails, metadata, subdomains.",
+   "kali_meta": null,
+   "tools": [
+    "theharvester",
+    "recon-ng",
+    "spiderfoot",
+    "maltego",
+    "sherlock",
+    "osrframework",
+    "metagoofil",
+    "photon",
+    "sublist3r",
+    "amass",
+    "subfinder",
+    "libimage-exiftool-perl",
+    "dmitry"
+   ]
+  },
+  {
+   "id": "forensics",
+   "name": "Forensics",
+   "icon": "kali-digital-forensics",
+   "description": "Disk, memory and file forensics, carving, recovery and rootkit detection.",
+   "kali_meta": "kali-tools-forensics",
+   "tools": [
+    "autopsy",
+    "sleuthkit",
+    "binwalk",
+    "foremost",
+    "scalpel",
+    "bulk-extractor",
+    "testdisk",
+    "gddrescue",
+    "dc3dd",
+    "guymager",
+    "libimage-exiftool-perl",
+    "chkrootkit",
+    "rkhunter",
+    "yara",
+    "extundelete",
+    "pdf-parser",
+    "pdfid",
+    "regripper",
+    "hashdeep",
+    "magicrescue",
+    "recoverjpeg",
+    "safecopy",
+    "xxd"
+   ]
+  },
+  {
+   "id": "reverse",
+   "name": "Reverse Engineering",
+   "icon": "kali-ghidra",
+   "description": "Disassemblers, decompilers, debuggers and binary analysis helpers.",
+   "kali_meta": "kali-tools-reverse-engineering",
+   "tools": [
+    "ghidra",
+    "radare2",
+    "rizin",
+    "gdb",
+    "gdb-peda",
+    "edb-debugger",
+    "jadx",
+    "apktool",
+    "binwalk",
+    "ltrace",
+    "strace",
+    "checksec",
+    "python3-pwntools",
+    "ropper",
+    "nasm",
+    "upx-ucl",
+    "patchelf",
+    "hexedit"
+   ]
+  },
+  {
+   "id": "mobile",
+   "name": "Mobile",
+   "icon": "kali-apktool",
+   "description": "Android application analysis and device tooling.",
+   "kali_meta": null,
+   "tools": [
+    "apktool",
+    "jadx",
+    "dex2jar",
+    "adb",
+    "fastboot"
+   ]
+  },
+  {
+   "id": "cryptostego",
+   "name": "Crypto & Stego",
+   "icon": "kali-forensic-carving-tools",
+   "description": "Steganography, file analysis and the CyberChef swiss-army knife.",
+   "kali_meta": "kali-tools-crypto-stego",
+   "tools": [
+    "steghide",
+    "stegseek",
+    "stegcracker",
+    "stegsnow",
+    "libimage-exiftool-perl",
+    "binwalk",
+    "foremost",
+    "cyberchef",
+    "hashcat",
+    "john"
+   ]
+  },
+  {
+   "id": "ctf",
+   "name": "CTF Kit",
+   "icon": "kali-laboratories",
+   "description": "A well rounded set for Capture The Flag: pwn, web, crypto, stego, forensics.",
+   "kali_meta": null,
+   "tools": [
+    "python3-pwntools",
+    "gdb",
+    "gdb-peda",
+    "radare2",
+    "ghidra",
+    "binwalk",
+    "steghide",
+    "stegseek",
+    "john",
+    "hashcat",
+    "sqlmap",
+    "ffuf",
+    "burpsuite",
+    "nmap",
+    "cyberchef",
+    "libimage-exiftool-perl",
+    "foremost",
+    "netcat-traditional",
+    "socat",
+    "checksec",
+    "ropper",
+    "ltrace",
+    "strace",
+    "seclists",
+    "wordlists"
+   ]
+  },
+  {
+   "id": "bugbounty",
+   "name": "Bug Bounty",
+   "icon": "kali-web-vulnerability-scanning",
+   "description": "Recon at scale and web testing for bug bounty programs.",
+   "kali_meta": null,
+   "tools": [
+    "subfinder",
+    "amass",
+    "httpx-toolkit",
+    "nuclei",
+    "ffuf",
+    "katana",
+    "dnsx",
+    "naabu",
+    "assetfinder",
+    "hakrawler",
+    "gowitness",
+    "eyewitness",
+    "burpsuite",
+    "caido",
+    "sqlmap",
+    "feroxbuster",
+    "arjun",
+    "seclists"
+   ]
+  },
+  {
+   "id": "redteam",
+   "name": "Red Team & C2",
+   "icon": "kali-command-and-control",
+   "description": "Command & control frameworks, tunnelling, credential and lateral-movement tooling.",
+   "kali_meta": "kali-tools-post-exploitation",
+   "tools": [
+    "metasploit-framework",
+    "sliver",
+    "powershell-empire",
+    "starkiller",
+    "villain",
+    "netexec",
+    "impacket-scripts",
+    "bloodhound",
+    "chisel",
+    "ligolo-ng",
+    "evil-winrm",
+    "mimikatz",
+    "nishang",
+    "peass",
+    "responder",
+    "mitm6",
+    "proxychains4",
+    "sshuttle",
+    "socat",
+    "dnscat2",
+    "iodine",
+    "msfpc"
+   ]
+  },
+  {
+   "id": "blueteam",
+   "name": "Blue Team & Defense",
+   "icon": "kali-detect",
+   "description": "Monitoring, IDS, malware scanning, hardening audits.",
+   "kali_meta": null,
+   "tools": [
+    "wireshark",
+    "tshark",
+    "suricata",
+    "yara",
+    "lynis",
+    "chkrootkit",
+    "rkhunter",
+    "clamav",
+    "fail2ban",
+    "auditd",
+    "tcpdump",
+    "ufw",
+    "aide",
+    "apparmor-utils"
+   ]
+  },
+  {
+   "id": "sniffing",
+   "name": "Sniffing & Spoofing",
+   "icon": "kali-network-sniffing",
+   "description": "MITM, ARP/DNS spoofing, traffic capture and interception proxies.",
+   "kali_meta": "kali-tools-sniffing-spoofing",
+   "tools": [
+    "bettercap",
+    "ettercap-graphical",
+    "responder",
+    "mitmproxy",
+    "dsniff",
+    "wireshark",
+    "tshark",
+    "tcpdump",
+    "macchanger",
+    "yersinia",
+    "dnschef",
+    "sslsplit",
+    "netsniff-ng",
+    "mitm6"
+   ]
+  },
+  {
+   "id": "vuln",
+   "name": "Vulnerability Analysis",
+   "icon": "kali-vulnerability-scanning",
+   "description": "Vulnerability scanners, auditing and privilege-escalation checkers.",
+   "kali_meta": "kali-tools-vulnerability",
+   "tools": [
+    "nmap",
+    "nikto",
+    "nuclei",
+    "gvm",
+    "lynis",
+    "sqlmap",
+    "wpscan",
+    "sslscan",
+    "testssl.sh",
+    "legion",
+    "unix-privesc-check",
+    "linux-exploit-suggester",
+    "exploitdb"
+   ]
+  },
+  {
+   "id": "sdr",
+   "name": "SDR & Hardware",
+   "icon": "kali-radio-frequency",
+   "description": "Software defined radio, RFID and hardware hacking.",
+   "kali_meta": "kali-tools-sdr",
+   "tools": [
+    "gqrx-sdr",
+    "rtl-sdr",
+    "hackrf",
+    "gnuradio",
+    "inspectrum",
+    "kalibrate-rtl",
+    "proxmark3",
+    "minicom",
+    "flashrom",
+    "multimon-ng",
+    "gr-osmosdr",
+    "chirp"
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Social Engineering",
+   "icon": "kali-setoolkit",
+   "description": "Phishing simulation and browser exploitation (authorized engagements only).",
+   "kali_meta": "kali-tools-social-engineering",
+   "tools": [
+    "set",
+    "beef-xss",
+    "gophish",
+    "evilginx2",
+    "wifiphisher"
+   ]
+  },
+  {
+   "id": "privacy",
+   "name": "Privacy & Anonymity",
+   "icon": "kali-protocol-tunneling",
+   "description": "Tor, proxies, VPN clients and MAC address spoofing.",
+   "kali_meta": null,
+   "tools": [
+    "tor",
+    "torbrowser-launcher",
+    "proxychains4",
+    "torsocks",
+    "macchanger",
+    "openvpn",
+    "wireguard-tools",
+    "nyx",
+    "obfs4proxy"
+   ]
+  },
+  {
+   "id": "wordlists",
+   "name": "Wordlists",
+   "icon": "kali-password-profiling-wordlists",
+   "description": "rockyou, SecLists and generators.",
+   "kali_meta": null,
+   "tools": [
+    "wordlists",
+    "seclists",
+    "dirb",
+    "crunch",
+    "cewl"
+   ]
+  },
+  {
+   "id": "dev",
+   "name": "Development",
+   "icon": "applications-development",
+   "description": "Compilers and runtimes for building/running tools: Go, Rust, Node, Docker, VS Code OSS.",
+   "kali_meta": null,
+   "tools": [
+    "build-essential",
+    "golang",
+    "rustc",
+    "cargo",
+    "nodejs",
+    "npm",
+    "python3-dev",
+    "docker.io",
+    "docker-compose",
+    "code-oss",
+    "make",
+    "cmake",
+    "jq",
+    "httpie"
+   ]
+  },
+  {
+   "id": "utilities",
+   "name": "Utilities",
+   "icon": "applications-utilities",
+   "description": "Notes, password manager, screenshots, remote desktop, file transfer.",
+   "kali_meta": null,
+   "tools": [
+    "cherrytree",
+    "keepassxc",
+    "flameshot",
+    "remmina",
+    "filezilla",
+    "meld",
+    "vlc"
+   ]
+  },
+  {
+   "id": "desktop",
+   "name": "Desktops",
+   "icon": "preferences-desktop",
+   "description": "Alternative desktop environments (log out and pick the session at the login screen).",
+   "kali_meta": null,
+   "tools": [
+    "kde-plasma-desktop"
+   ]
+  },
+  {
+   "id": "kali-default",
+   "name": "Kali Default (metapackage)",
+   "icon": "kali-menu",
+   "description": "The full default tool set of Kali Linux (~ 10 GB once installed).",
+   "kali_meta": null,
+   "tools": [
+    "kali-linux-default"
+   ]
+  },
+  {
+   "id": "kali-large",
+   "name": "Kali Large (metapackage)",
+   "icon": "kali-menu",
+   "description": "Everything in Kali default plus many more tools (~ 20 GB).",
+   "kali_meta": null,
+   "tools": [
+    "kali-linux-large"
+   ]
+  }
+ ],
+ "tools": {
+  "nmap": {
+   "desc": "The Network Mapper",
+   "size_kb": 4990,
+   "section": "net"
+  },
+  "netcat-traditional": {
+   "desc": "TCP/IP swiss army knife",
+   "size_kb": 139,
+   "section": "net"
+  },
+  "ncat": {
+   "desc": "NMAP netcat reimplementation",
+   "size_kb": 821,
+   "section": "net"
+  },
+  "socat": {
+   "desc": "multipurpose relay for bidirectional data transfer",
+   "size_kb": 1867,
+   "section": "net"
+  },
+  "wireshark": {
+   "desc": "network traffic analyzer - graphical interface",
+   "size_kb": 17267,
+   "section": "net"
+  },
+  "tcpdump": {
+   "desc": "command-line network traffic analyzer",
+   "size_kb": 1346,
+   "section": "net"
+  },
+  "whois": {
+   "desc": "intelligent WHOIS client",
+   "size_kb": 384,
+   "section": "net"
+  },
+  "gobuster": {
+   "desc": "high-performance discovery tool for directories, DNS and cloud storage",
+   "size_kb": 9394,
+   "section": "utils"
+  },
+  "ffuf": {
+   "desc": "Fast web fuzzer written in Go (program)",
+   "size_kb": 10438,
+   "section": "devel"
+  },
+  "feroxbuster": {
+   "desc": "fast, simple, recursive content discovery tool written in Rust",
+   "size_kb": 12568,
+   "section": "misc"
+  },
+  "sqlmap": {
+   "desc": "automatic SQL injection tool",
+   "size_kb": 13344,
+   "section": "net"
+  },
+  "hydra": {
+   "desc": "very fast network logon cracker",
+   "size_kb": 986,
+   "section": "net"
+  },
+  "john": {
+   "desc": "active password cracking tool",
+   "size_kb": 90057,
+   "section": "admin"
+  },
+  "hashcat": {
+   "desc": "World's fastest and most advanced password recovery utility",
+   "size_kb": 122396,
+   "section": "net"
+  },
+  "burpsuite": {
+   "desc": "platform for security testing of web applications",
+   "size_kb": 361225,
+   "section": "net"
+  },
+  "metasploit-framework": {
+   "desc": "Framework for exploit development and vulnerability research",
+   "size_kb": 616540,
+   "section": "net"
+  },
+  "exploitdb": {
+   "desc": "Searchable Exploit Database archive",
+   "size_kb": 196429,
+   "section": "utils"
+  },
+  "nikto": {
+   "desc": "web server security scanner",
+   "size_kb": 2207,
+   "section": "non-free/net"
+  },
+  "whatweb": {
+   "desc": "Next generation web scanner",
+   "size_kb": 19213,
+   "section": "ruby"
+  },
+  "wfuzz": {
+   "desc": "Web application bruteforcer",
+   "size_kb": 1584,
+   "section": "utils"
+  },
+  "dirb": {
+   "desc": "URL bruteforcing tool",
+   "size_kb": 1476,
+   "section": "net"
+  },
+  "enum4linux-ng": {
+   "desc": "Next generation version of enum4linux",
+   "size_kb": 193,
+   "section": "utils"
+  },
+  "smbclient": {
+   "desc": "command-line SMB/CIFS clients for Unix",
+   "size_kb": 2117,
+   "section": "net"
+  },
+  "smbmap": {
+   "desc": "handy SMB enumeration tool",
+   "size_kb": 134,
+   "section": "misc"
+  },
+  "netexec": {
+   "desc": "Network Execution Tool",
+   "size_kb": 3687,
+   "section": "misc"
+  },
+  "impacket-scripts": {
+   "desc": "Links to useful impacket scripts examples",
+   "size_kb": 65,
+   "section": "misc"
+  },
+  "responder": {
+   "desc": "LLMNR/NBT-NS/mDNS Poisoner",
+   "size_kb": 4366,
+   "section": "utils"
+  },
+  "evil-winrm": {
+   "desc": "ultimate WinRM shell for hacking/pentesting",
+   "size_kb": 177,
+   "section": "ruby"
+  },
+  "proxychains4": {
+   "desc": "redirect connections through socks/http proxies (proxychains-ng)",
+   "size_kb": 68,
+   "section": "net"
+  },
+  "seclists": {
+   "desc": "Collection of multiple types of security lists",
+   "size_kb": 1889786,
+   "section": "utils"
+  },
+  "wordlists": {
+   "desc": "Contains the rockyou wordlist",
+   "size_kb": 52124,
+   "section": "utils"
+  },
+  "cewl": {
+   "desc": "custom word list generator",
+   "size_kb": 81,
+   "section": "web"
+  },
+  "crunch": {
+   "desc": "tool for creating wordlist",
+   "size_kb": 84,
+   "section": "misc"
+  },
+  "libimage-exiftool-perl": {
+   "desc": "library and program to read and write meta information in multimedia files",
+   "size_kb": 29185,
+   "section": "perl"
+  },
+  "binwalk": {
+   "desc": "tool library for analyzing binary blobs and executable code",
+   "size_kb": 17,
+   "section": "devel"
+  },
+  "python3-pwntools": {
+   "desc": "CTF framework and exploit development library",
+   "size_kb": 39832,
+   "section": "python"
+  },
+  "gdb": {
+   "desc": "GNU Debugger",
+   "size_kb": 13472,
+   "section": "devel"
+  },
+  "masscan": {
+   "desc": "TCP port scanner",
+   "size_kb": 516,
+   "section": "net"
+  },
+  "rustscan": {
+   "desc": "Modern Port Scanner",
+   "size_kb": 4609,
+   "section": "net"
+  },
+  "netdiscover": {
+   "desc": "active/passive network address scanner using ARP requests",
+   "size_kb": 3154,
+   "section": "net"
+  },
+  "arp-scan": {
+   "desc": "arp scanning and fingerprinting tool",
+   "size_kb": 1568,
+   "section": "admin"
+  },
+  "nbtscan": {
+   "desc": "scan networks searching for NetBIOS information",
+   "size_kb": 57,
+   "section": "net"
+  },
+  "fping": {
+   "desc": "sends ICMP ECHO_REQUEST packets to network hosts",
+   "size_kb": 108,
+   "section": "net"
+  },
+  "hping3": {
+   "desc": "Active Network Smashing Tool",
+   "size_kb": 255,
+   "section": "net"
+  },
+  "zmap": {
+   "desc": "network scanner for researchers",
+   "size_kb": 537,
+   "section": "net"
+  },
+  "dnsrecon": {
+   "desc": "Powerful DNS enumeration script",
+   "size_kb": 1561,
+   "section": "net"
+  },
+  "dnsenum": {
+   "desc": "tool to enumerate domain DNS information",
+   "size_kb": 87,
+   "section": "net"
+  },
+  "fierce": {
+   "desc": "Domain DNS scanner",
+   "size_kb": 242,
+   "section": "net"
+  },
+  "dnsx": {
+   "desc": "perform multiple dns queries",
+   "size_kb": 28472,
+   "section": "golang"
+  },
+  "traceroute": {
+   "desc": "Traces the route taken by packets over an IPv4/IPv6 network",
+   "size_kb": 160,
+   "section": "net"
+  },
+  "mtr-tiny": {
+   "desc": "Full screen ncurses traceroute tool",
+   "size_kb": 182,
+   "section": "net"
+  },
+  "iperf3": {
+   "desc": "Internet Protocol bandwidth measuring tool",
+   "size_kb": 94,
+   "section": "net"
+  },
+  "tshark": {
+   "desc": "network traffic analyzer - console version",
+   "size_kb": 440,
+   "section": "net"
+  },
+  "onesixtyone": {
+   "desc": "fast and simple SNMP scanner",
+   "size_kb": 177,
+   "section": "net"
+  },
+  "snmpcheck": {
+   "desc": "SNMP service enumeration tool",
+   "size_kb": 46,
+   "section": "utils"
+  },
+  "smtp-user-enum": {
+   "desc": "Username guessing tool for the SMTP service",
+   "size_kb": 98,
+   "section": "utils"
+  },
+  "ike-scan": {
+   "desc": "discover and fingerprint IKE hosts (IPsec VPN Servers)",
+   "size_kb": 4274,
+   "section": "net"
+  },
+  "sslscan": {
+   "desc": "Tests SSL/TLS enabled services to discover supported cipher suites",
+   "size_kb": 178,
+   "section": "utils"
+  },
+  "ssh-audit": {
+   "desc": "tool for ssh server & client auditing",
+   "size_kb": 486,
+   "section": "admin"
+  },
+  "autorecon": {
+   "desc": "Multi-threaded network reconnaissance tool",
+   "size_kb": 1274,
+   "section": "python"
+  },
+  "sshuttle": {
+   "desc": "Transparent proxy server for VPN over SSH",
+   "size_kb": 848,
+   "section": "net"
+  },
+  "chisel": {
+   "desc": "fast TCP/UDP tunnel over HTTP (program)",
+   "size_kb": 11459,
+   "section": "golang"
+  },
+  "ligolo-ng": {
+   "desc": "Advanced, yet simple, tunneling/pivoting tool that uses a TUN interface",
+   "size_kb": 27357,
+   "section": "net"
+  },
+  "macchanger": {
+   "desc": "utility for manipulating the MAC address of network interfaces",
+   "size_kb": 641,
+   "section": "net"
+  },
+  "zaproxy": {
+   "desc": "Testing tool for finding vulnerabilities in web applications",
+   "size_kb": 273308,
+   "section": "utils"
+  },
+  "caido": {
+   "desc": "security auditing toolkit (desktop)",
+   "size_kb": 480121,
+   "section": "non-free/misc"
+  },
+  "dirsearch": {
+   "desc": "Web path scanner",
+   "size_kb": 540,
+   "section": "misc"
+  },
+  "wpscan": {
+   "desc": "Black box WordPress vulnerability scanner",
+   "size_kb": 695,
+   "section": "non-free/utils"
+  },
+  "nuclei": {
+   "desc": "Fast and customizable vulnerability scanner based on simple YAML based DSL",
+   "size_kb": 139582,
+   "section": "golang"
+  },
+  "httpx-toolkit": {
+   "desc": "fast and multi-purpose HTTP toolkit",
+   "size_kb": 55526,
+   "section": "golang"
+  },
+  "subfinder": {
+   "desc": "subdomain discovery tool",
+   "size_kb": 30203,
+   "section": "utils"
+  },
+  "amass": {
+   "desc": "In-depth DNS Enumeration and Network Mapping",
+   "size_kb": 51181,
+   "section": "net"
+  },
+  "commix": {
+   "desc": "Automated All-in-One OS Command Injection and Exploitation Tool",
+   "size_kb": 1134,
+   "section": "misc"
+  },
+  "xsser": {
+   "desc": "XSS testing framework",
+   "size_kb": 24562,
+   "section": "net"
+  },
+  "wafw00f": {
+   "desc": "identify and fingerprint Web Application Firewall products",
+   "size_kb": 265,
+   "section": "misc"
+  },
+  "sslyze": {
+   "desc": "Fast and full-featured SSL scanner",
+   "size_kb": 2246,
+   "section": "net"
+  },
+  "testssl.sh": {
+   "desc": "Command line tool to check TLS/SSL ciphers, protocols and cryptographic flaws",
+   "size_kb": 3654,
+   "section": "utils"
+  },
+  "arjun": {
+   "desc": "HTTP parameter discovery suite",
+   "size_kb": 348,
+   "section": "misc"
+  },
+  "katana": {
+   "desc": "Next-generation crawling and spidering framework.",
+   "size_kb": 66506,
+   "section": "misc"
+  },
+  "joomscan": {
+   "desc": "OWASP Joomla Vulnerability Scanner Project",
+   "size_kb": 274,
+   "section": "utils"
+  },
+  "cmseek": {
+   "desc": "CMS Detection and Exploitation suite",
+   "size_kb": 400,
+   "section": "utils"
+  },
+  "skipfish": {
+   "desc": "fully automated, active web application security reconnaissance tool",
+   "size_kb": 563,
+   "section": "web"
+  },
+  "davtest": {
+   "desc": "Testing tool for WebDAV servers",
+   "size_kb": 69,
+   "section": "net"
+  },
+  "cadaver": {
+   "desc": "command-line WebDAV client",
+   "size_kb": 194,
+   "section": "web"
+  },
+  "hakrawler": {
+   "desc": "Web crawler designed for easy, quick discovery of endpoints and assets",
+   "size_kb": 9598,
+   "section": "web"
+  },
+  "aircrack-ng": {
+   "desc": "wireless WEP/WPA cracking utilities",
+   "size_kb": 2531,
+   "section": "net"
+  },
+  "wifite": {
+   "desc": "Python script to automate wireless auditing using aircrack-ng tools",
+   "size_kb": 8207,
+   "section": "net"
+  },
+  "reaver": {
+   "desc": "brute force attack tool against Wi-Fi Protected Setup PIN number",
+   "size_kb": 851,
+   "section": "net"
+  },
+  "bully": {
+   "desc": "Implementation of the WPS brute force attack, written in C",
+   "size_kb": 175,
+   "section": "net"
+  },
+  "pixiewps": {
+   "desc": "Offline WPS bruteforce tool",
+   "size_kb": 118,
+   "section": "net"
+  },
+  "hcxtools": {
+   "desc": "Tools for converting captures to use with hashcat or John the Ripper",
+   "size_kb": 636,
+   "section": "net"
+  },
+  "hcxdumptool": {
+   "desc": "Small tool to capture packets from wlan devices",
+   "size_kb": 256,
+   "section": "net"
+  },
+  "kismet": {
+   "desc": "wireless network and device detector (metapackage)",
+   "size_kb": 23,
+   "section": "net"
+  },
+  "mdk4": {
+   "desc": "Wireless attack tool for IEEE 802.11 networks",
+   "size_kb": 236,
+   "section": "net"
+  },
+  "mdk3": {
+   "desc": "Wireless attack tool for IEEE 802.11 networks",
+   "size_kb": 174,
+   "section": "net"
+  },
+  "cowpatty": {
+   "desc": "Brute-force WPA dictionary attack",
+   "size_kb": 73,
+   "section": "net"
+  },
+  "fern-wifi-cracker": {
+   "desc": "Automated Wi-Fi cracker",
+   "size_kb": 1160,
+   "section": "utils"
+  },
+  "airgeddon": {
+   "desc": "multi-use bash script for Linux systems to audit wireless networks",
+   "size_kb": 5537,
+   "section": "net"
+  },
+  "eaphammer": {
+   "desc": "toolkit for targeted evil twin attacks against WPA2-Enterprise networks",
+   "size_kb": 11995,
+   "section": "net"
+  },
+  "hostapd-wpe": {
+   "desc": "Modified hostapd to facilitate AP impersonation attacks",
+   "size_kb": 2307,
+   "section": "net"
+  },
+  "spooftooph": {
+   "desc": "Automates spoofing or cloning Bluetooth devices",
+   "size_kb": 74,
+   "section": "utils"
+  },
+  "bluelog": {
+   "desc": "Bluetooth scanner and logger",
+   "size_kb": 198,
+   "section": "utils"
+  },
+  "btscanner": {
+   "desc": "ncurses-based scanner for Bluetooth devices",
+   "size_kb": 112,
+   "section": "net"
+  },
+  "crackle": {
+   "desc": "Crack and decrypt BLE encryption",
+   "size_kb": 54,
+   "section": "utils"
+  },
+  "iw": {
+   "desc": "tool for configuring Linux wireless devices",
+   "size_kb": 332,
+   "section": "net"
+  },
+  "wireless-tools": {
+   "desc": "Tools for manipulating Linux Wireless Extensions",
+   "size_kb": 232,
+   "section": "net"
+  },
+  "medusa": {
+   "desc": "fast, parallel, modular, login brute-forcer for network services",
+   "size_kb": 843,
+   "section": "admin"
+  },
+  "ncrack": {
+   "desc": "High-speed network authentication cracking tool",
+   "size_kb": 1706,
+   "section": "net"
+  },
+  "patator": {
+   "desc": "Multi-purpose brute-forcer",
+   "size_kb": 183,
+   "section": "utils"
+  },
+  "hashid": {
+   "desc": "Identify the different types of hashes used to encrypt data",
+   "size_kb": 83,
+   "section": "utils"
+  },
+  "hash-identifier": {
+   "desc": "Tool to identify hash types",
+   "size_kb": 49,
+   "section": "utils"
+  },
+  "name-that-hash": {
+   "desc": "Identify MD5, SHA256 and 300+ other hash types",
+   "size_kb": 123,
+   "section": "utils"
+  },
+  "ophcrack": {
+   "desc": "Microsoft Windows password cracker using rainbow tables (gui)",
+   "size_kb": 501,
+   "section": "admin"
+  },
+  "rainbowcrack": {
+   "desc": "Rainbow table password cracker",
+   "size_kb": 497,
+   "section": "utils"
+  },
+  "chntpw": {
+   "desc": "NT SAM password recovery utility",
+   "size_kb": 487,
+   "section": "admin"
+  },
+  "samdump2": {
+   "desc": "Dump Windows 2k/NT/XP password hashes",
+   "size_kb": 43,
+   "section": "admin"
+  },
+  "hashcat-utils": {
+   "desc": "Set of small utilities for advanced password cracking",
+   "size_kb": 511,
+   "section": "utils"
+  },
+  "thc-pptp-bruter": {
+   "desc": "THC PPTP Brute Force",
+   "size_kb": 47,
+   "section": "net"
+  },
+  "beef-xss": {
+   "desc": "Browser Exploitation Framework (BeEF)",
+   "size_kb": 84714,
+   "section": "web"
+  },
+  "set": {
+   "desc": "Social-Engineer Toolkit",
+   "size_kb": 31137,
+   "section": "utils"
+  },
+  "routersploit": {
+   "desc": "Exploitation Framework for Embedded Devices",
+   "size_kb": 2276,
+   "section": "misc"
+  },
+  "msfpc": {
+   "desc": "MSFvenom Payload Creator (MSFPC)",
+   "size_kb": 58,
+   "section": "net"
+  },
+  "armitage": {
+   "desc": "Cyber attack management for Metasploit",
+   "size_kb": 11215,
+   "section": "utils"
+  },
+  "python3-impacket": {
+   "desc": "Python3 module to easily build and dissect network protocols",
+   "size_kb": 7725,
+   "section": "python"
+  },
+  "bloodhound": {
+   "desc": "Six Degrees of Domain Admin, BloodHound CE",
+   "size_kb": 316981,
+   "section": "misc"
+  },
+  "bloodhound.py": {
+   "desc": "ingestor for BloodHound, based on Impacket (Python 3)",
+   "size_kb": 354,
+   "section": "python"
+  },
+  "ldap-utils": {
+   "desc": "OpenLDAP utilities",
+   "size_kb": 790,
+   "section": "net"
+  },
+  "certipy-ad": {
+   "desc": "Tool for attacking AD Certificate Services",
+   "size_kb": 746,
+   "section": "misc"
+  },
+  "coercer": {
+   "desc": "coerce a Windows server to authenticate on an arbitrary machine",
+   "size_kb": 241,
+   "section": "utils"
+  },
+  "mimikatz": {
+   "desc": "Uses admin rights on Windows to display passwords in plaintext",
+   "size_kb": 2608,
+   "section": "utils"
+  },
+  "powersploit": {
+   "desc": "PowerShell Post-Exploitation Framework",
+   "size_kb": 5601,
+   "section": "utils"
+  },
+  "python3-ldapdomaindump": {
+   "desc": "Active Directory information dumper via LDAP (Python 3)",
+   "size_kb": 84,
+   "section": "python"
+  },
+  "mitm6": {
+   "desc": "pwning IPv4 via IPv6",
+   "size_kb": 40,
+   "section": "utils"
+  },
+  "bloodyad": {
+   "desc": "Active Directory privilege escalation framework",
+   "size_kb": 58220,
+   "section": "misc"
+  },
+  "nishang": {
+   "desc": "Collection of PowerShell scripts and payloads",
+   "size_kb": 6566,
+   "section": "utils"
+  },
+  "peass": {
+   "desc": "Privilege Escalation Awesome Scripts SUITE",
+   "size_kb": 102533,
+   "section": "misc"
+  },
+  "windows-binaries": {
+   "desc": "Various pentesting Windows binaries",
+   "size_kb": 5668,
+   "section": "non-free/utils"
+  },
+  "sharphound": {
+   "desc": "C# Data Collector for BloodHound",
+   "size_kb": 3223,
+   "section": "misc"
+  },
+  "krb5-user": {
+   "desc": "basic programs to authenticate using MIT Kerberos",
+   "size_kb": 412,
+   "section": "net"
+  },
+  "theharvester": {
+   "desc": "tool for gathering e-mail accounts and subdomain names from public sources",
+   "size_kb": 2324,
+   "section": "utils"
+  },
+  "recon-ng": {
+   "desc": "Web Reconnaissance framework written in Python",
+   "size_kb": 271,
+   "section": "utils"
+  },
+  "spiderfoot": {
+   "desc": "OSINT collection and reconnaissance tool",
+   "size_kb": 14062,
+   "section": "utils"
+  },
+  "maltego": {
+   "desc": "Open source intelligence and forensics application",
+   "size_kb": 309418,
+   "section": "non-free/utils"
+  },
+  "sherlock": {
+   "desc": "Find usernames across social networks",
+   "size_kb": 187,
+   "section": "misc"
+  },
+  "osrframework": {
+   "desc": "Open Sources Research Framework",
+   "size_kb": 1547,
+   "section": "misc"
+  },
+  "metagoofil": {
+   "desc": "Tool designed for extracting metadata of public documents",
+   "size_kb": 126,
+   "section": "utils"
+  },
+  "photon": {
+   "desc": "Incredibly fast crawler designed for open source intelligence",
+   "size_kb": 60,
+   "section": "net"
+  },
+  "sublist3r": {
+   "desc": "Fast subdomains enumeration tool for penetration testers",
+   "size_kb": 1901,
+   "section": "net"
+  },
+  "dmitry": {
+   "desc": "Deepmagic Information Gathering Tool",
+   "size_kb": 50,
+   "section": "net"
+  },
+  "autopsy": {
+   "desc": "graphical interface to SleuthKit",
+   "size_kb": 1026,
+   "section": "admin"
+  },
+  "sleuthkit": {
+   "desc": "tools for forensics analysis on volume and filesystem data",
+   "size_kb": 1122,
+   "section": "admin"
+  },
+  "foremost": {
+   "desc": "forensic program to recover lost files",
+   "size_kb": 101,
+   "section": "admin"
+  },
+  "scalpel": {
+   "desc": "fast filesystem-independent file recovery",
+   "size_kb": 89,
+   "section": "utils"
+  },
+  "bulk-extractor": {
+   "desc": "Extracts information without parsing filesystem",
+   "size_kb": 16205,
+   "section": "non-free/net"
+  },
+  "testdisk": {
+   "desc": "Partition scanner and disk recovery tool",
+   "size_kb": 529,
+   "section": "admin"
+  },
+  "gddrescue": {
+   "desc": "GNU data recovery tool",
+   "size_kb": 492,
+   "section": "utils"
+  },
+  "dc3dd": {
+   "desc": "patched version of GNU dd with forensic features",
+   "size_kb": 478,
+   "section": "utils"
+  },
+  "guymager": {
+   "desc": "Forensic imaging tool based on Qt",
+   "size_kb": 1049,
+   "section": "utils"
+  },
+  "chkrootkit": {
+   "desc": "rootkit detector",
+   "size_kb": 988,
+   "section": "misc"
+  },
+  "rkhunter": {
+   "desc": "rootkit, backdoor, sniffer and exploit scanner",
+   "size_kb": 1077,
+   "section": "admin"
+  },
+  "yara": {
+   "desc": "Pattern matching swiss knife for malware researchers",
+   "size_kb": 637,
+   "section": "utils"
+  },
+  "extundelete": {
+   "desc": "utility to recover deleted files from ext3/ext4 partition",
+   "size_kb": 152,
+   "section": "utils"
+  },
+  "pdf-parser": {
+   "desc": "Parses PDF files to identify fundamental elements",
+   "size_kb": 87,
+   "section": "utils"
+  },
+  "pdfid": {
+   "desc": "Scans PDF files for certain PDF keywords",
+   "size_kb": 106,
+   "section": "utils"
+  },
+  "regripper": {
+   "desc": "perform forensic analysis of registry hives",
+   "size_kb": 1145,
+   "section": "utils"
+  },
+  "hashdeep": {
+   "desc": "recursively compute hashsums or piecewise hashings",
+   "size_kb": 1608,
+   "section": "utils"
+  },
+  "magicrescue": {
+   "desc": "recover files by looking for magic bytes",
+   "size_kb": 257,
+   "section": "utils"
+  },
+  "recoverjpeg": {
+   "desc": "recover JFIF (JPEG) pictures and MOV movies",
+   "size_kb": 65,
+   "section": "graphics"
+  },
+  "safecopy": {
+   "desc": "data recovery tool for problematic or damaged media",
+   "size_kb": 97,
+   "section": "admin"
+  },
+  "xxd": {
+   "desc": "tool to make (or reverse) a hex dump",
+   "size_kb": 126,
+   "section": "editors"
+  },
+  "ghidra": {
+   "desc": "Software Reverse Engineering Framework",
+   "size_kb": 848061,
+   "section": "misc"
+  },
+  "radare2": {
+   "desc": "free and advanced command line hexadecimal editor",
+   "size_kb": 3673,
+   "section": "devel"
+  },
+  "rizin": {
+   "desc": "reverse engineering framework and command-line toolset",
+   "size_kb": 334,
+   "section": "devel"
+  },
+  "gdb-peda": {
+   "desc": "Python Exploit Development Assistance for GDB",
+   "size_kb": 319,
+   "section": "non-free/misc"
+  },
+  "edb-debugger": {
+   "desc": "cross platform x86/x86-64 debugger",
+   "size_kb": 1728,
+   "section": "devel"
+  },
+  "jadx": {
+   "desc": "Dex to Java decompiler",
+   "size_kb": 76422,
+   "section": "utils"
+  },
+  "apktool": {
+   "desc": "tool for reverse engineering Android apk files",
+   "size_kb": 269,
+   "section": "devel"
+  },
+  "ltrace": {
+   "desc": "Tracks runtime library calls in dynamically linked programs",
+   "size_kb": 420,
+   "section": "utils"
+  },
+  "strace": {
+   "desc": "System call tracer",
+   "size_kb": 3209,
+   "section": "utils"
+  },
+  "checksec": {
+   "desc": "Bash script to test executable properties",
+   "size_kb": 94,
+   "section": "misc"
+  },
+  "ropper": {
+   "desc": "rop gadget finder and binary information tool",
+   "size_kb": 454,
+   "section": "misc"
+  },
+  "nasm": {
+   "desc": "General-purpose x86 assembler",
+   "size_kb": 3761,
+   "section": "devel"
+  },
+  "upx-ucl": {
+   "desc": "efficient live-compressor for executables",
+   "size_kb": 2633,
+   "section": "utils"
+  },
+  "patchelf": {
+   "desc": "modify properties of ELF executables",
+   "size_kb": 285,
+   "section": "utils"
+  },
+  "hexedit": {
+   "desc": "viewer and editor in hexadecimal or ASCII for files or devices",
+   "size_kb": 70,
+   "section": "editors"
+  },
+  "dex2jar": {
+   "desc": "Tools to work with android .dex and java .class files",
+   "size_kb": 5940,
+   "section": "utils"
+  },
+  "adb": {
+   "desc": "Android Debug Bridge",
+   "size_kb": 792,
+   "section": "devel"
+  },
+  "fastboot": {
+   "desc": "Android fastboot tool",
+   "size_kb": 576,
+   "section": "devel"
+  },
+  "steghide": {
+   "desc": "steganography hiding tool",
+   "size_kb": 525,
+   "section": "misc"
+  },
+  "stegseek": {
+   "desc": "Worlds fastest steghide cracker",
+   "size_kb": 366,
+   "section": "misc"
+  },
+  "stegcracker": {
+   "desc": "steganography brute-force tool",
+   "size_kb": 50,
+   "section": "misc"
+  },
+  "stegsnow": {
+   "desc": "steganography using ASCII files",
+   "size_kb": 56,
+   "section": "misc"
+  },
+  "cyberchef": {
+   "desc": "Cyber Swiss Army Knife",
+   "size_kb": 82266,
+   "section": "misc"
+  },
+  "naabu": {
+   "desc": "fast port scanner with a focus on reliability and simplicity",
+   "size_kb": 33366,
+   "section": "golang"
+  },
+  "assetfinder": {
+   "desc": "Find domains and subdomains related to a given domain",
+   "size_kb": 6108,
+   "section": "golang"
+  },
+  "gowitness": {
+   "desc": "Web screenshot utility using Chrome Headless",
+   "size_kb": 53283,
+   "section": "net"
+  },
+  "eyewitness": {
+   "desc": "Rapid web application triage tool",
+   "size_kb": 5924,
+   "section": "utils"
+  },
+  "sliver": {
+   "desc": "Implant framework",
+   "size_kb": 297875,
+   "section": "net"
+  },
+  "powershell-empire": {
+   "desc": "PowerShell and Python post-exploitation agent",
+   "size_kb": 49332,
+   "section": "misc"
+  },
+  "starkiller": {
+   "desc": "Frontend for Powershell Empire",
+   "size_kb": 10720,
+   "section": "misc"
+  },
+  "villain": {
+   "desc": "High level C2 framework",
+   "size_kb": 326,
+   "section": "python"
+  },
+  "dnscat2": {
+   "desc": "DNS tunnel (metapackage)",
+   "size_kb": 16,
+   "section": "metapackages"
+  },
+  "iodine": {
+   "desc": "tool for tunneling IPv4 data through a DNS server",
+   "size_kb": 245,
+   "section": "net"
+  },
+  "suricata": {
+   "desc": "Next Generation Intrusion Detection and Prevention Tool",
+   "size_kb": 16616,
+   "section": "net"
+  },
+  "lynis": {
+   "desc": "security auditing tool for Unix based systems",
+   "size_kb": 1723,
+   "section": "utils"
+  },
+  "clamav": {
+   "desc": "anti-virus utility for Unix - command-line interface",
+   "size_kb": 19877,
+   "section": "utils"
+  },
+  "fail2ban": {
+   "desc": "ban hosts that cause multiple authentication errors",
+   "size_kb": 2275,
+   "section": "net"
+  },
+  "auditd": {
+   "desc": "User space tools for security auditing",
+   "size_kb": 807,
+   "section": "admin"
+  },
+  "ufw": {
+   "desc": "program for managing a Netfilter firewall",
+   "size_kb": 862,
+   "section": "admin"
+  },
+  "aide": {
+   "desc": "Advanced Intrusion Detection Environment - dynamic binary",
+   "size_kb": 328,
+   "section": "admin"
+  },
+  "apparmor-utils": {
+   "desc": "utilities for controlling AppArmor",
+   "size_kb": 576,
+   "section": "admin"
+  },
+  "bettercap": {
+   "desc": "Complete, modular, portable and easily extensible MITM framework",
+   "size_kb": 64657,
+   "section": "net"
+  },
+  "ettercap-graphical": {
+   "desc": "Ettercap GUI-enabled executable",
+   "size_kb": 594,
+   "section": "net"
+  },
+  "mitmproxy": {
+   "desc": "SSL-capable man-in-the-middle HTTP proxy",
+   "size_kb": 5084,
+   "section": "net"
+  },
+  "dsniff": {
+   "desc": "Various tools to sniff network traffic for cleartext insecurities",
+   "size_kb": 582,
+   "section": "net"
+  },
+  "yersinia": {
+   "desc": "Network vulnerabilities check software",
+   "size_kb": 415,
+   "section": "admin"
+  },
+  "dnschef": {
+   "desc": "DNS proxy for penetration testers",
+   "size_kb": 51,
+   "section": "net"
+  },
+  "sslsplit": {
+   "desc": "transparent and scalable SSL/TLS interception",
+   "size_kb": 254,
+   "section": "net"
+  },
+  "netsniff-ng": {
+   "desc": "Linux network packet sniffer toolkit",
+   "size_kb": 2131,
+   "section": "net"
+  },
+  "gvm": {
+   "desc": "remote network security auditor - metapackage and useful scripts",
+   "size_kb": 48,
+   "section": "net"
+  },
+  "legion": {
+   "desc": "semi-automated network penetration testing tool",
+   "size_kb": 7694,
+   "section": "misc"
+  },
+  "unix-privesc-check": {
+   "desc": "Script to check for simple privilege escalation vectors",
+   "size_kb": 112,
+   "section": "utils"
+  },
+  "linux-exploit-suggester": {
+   "desc": "LES: Linux privilege escalation auditing tool",
+   "size_kb": 99,
+   "section": "utils"
+  },
+  "gqrx-sdr": {
+   "desc": "Software defined radio receiver",
+   "size_kb": 2134,
+   "section": "hamradio"
+  },
+  "rtl-sdr": {
+   "desc": "Software defined radio receiver for Realtek RTL2832U (tools)",
+   "size_kb": 253,
+   "section": "libs"
+  },
+  "hackrf": {
+   "desc": "Software defined radio peripheral - utilities",
+   "size_kb": 216,
+   "section": "libs"
+  },
+  "gnuradio": {
+   "desc": "GNU Radio Software Radio Toolkit",
+   "size_kb": 27055,
+   "section": "comm"
+  },
+  "inspectrum": {
+   "desc": "tool for visualising captured radio signals",
+   "size_kb": 276,
+   "section": "hamradio"
+  },
+  "kalibrate-rtl": {
+   "desc": "Calculate local oscillator frequency offset using GSM base stations",
+   "size_kb": 62,
+   "section": "comm"
+  },
+  "proxmark3": {
+   "desc": "Firmware, flasher, and client for the Proxmark3",
+   "size_kb": 6861,
+   "section": "misc"
+  },
+  "minicom": {
+   "desc": "menu-driven serial communication program",
+   "size_kb": 1130,
+   "section": "comm"
+  },
+  "flashrom": {
+   "desc": "Identify, read, write, erase, and verify BIOS/ROM/flash chips",
+   "size_kb": 1265,
+   "section": "electronics"
+  },
+  "multimon-ng": {
+   "desc": "digital radio transmission decoder",
+   "size_kb": 134,
+   "section": "hamradio"
+  },
+  "gr-osmosdr": {
+   "desc": "GNU Radio blocks from the OsmoSDR project",
+   "size_kb": 813,
+   "section": "libdevel"
+  },
+  "chirp": {
+   "desc": "Configuration tool for amateur radios",
+   "size_kb": 10318,
+   "section": "hamradio"
+  },
+  "gophish": {
+   "desc": "Open-Source Phishing Toolkit",
+   "size_kb": 58916,
+   "section": "misc"
+  },
+  "evilginx2": {
+   "desc": "man-in-the-middle attack framework",
+   "size_kb": 10374,
+   "section": "misc"
+  },
+  "wifiphisher": {
+   "desc": "Automated phishing attacks against Wi-Fi networks",
+   "size_kb": 8089,
+   "section": "net"
+  },
+  "tor": {
+   "desc": "anonymizing overlay network for TCP",
+   "size_kb": 6035,
+   "section": "net"
+  },
+  "torbrowser-launcher": {
+   "desc": "helps download and run the Tor Browser Bundle",
+   "size_kb": 245,
+   "section": "contrib/python"
+  },
+  "torsocks": {
+   "desc": "use SOCKS-friendly applications with Tor",
+   "size_kb": 63,
+   "section": "net"
+  },
+  "openvpn": {
+   "desc": "virtual private network daemon",
+   "size_kb": 1890,
+   "section": "net"
+  },
+  "wireguard-tools": {
+   "desc": "fast, modern, secure kernel VPN tunnel (userland utilities)",
+   "size_kb": 319,
+   "section": "net"
+  },
+  "nyx": {
+   "desc": "terminal status monitor for tor",
+   "size_kb": 294,
+   "section": "comm"
+  },
+  "obfs4proxy": {
+   "desc": "pluggable transport proxy for Tor, implementing obfs4",
+   "size_kb": 6933,
+   "section": "net"
+  },
+  "build-essential": {
+   "desc": "Informational list of build-essential packages",
+   "size_kb": 17,
+   "section": "devel"
+  },
+  "golang": {
+   "desc": "Go programming language compiler - metapackage",
+   "size_kb": 11,
+   "section": "golang"
+  },
+  "rustc": {
+   "desc": "Rust systems programming language",
+   "size_kb": 13432,
+   "section": "rust"
+  },
+  "cargo": {
+   "desc": "Rust package manager",
+   "size_kb": 26783,
+   "section": "rust"
+  },
+  "nodejs": {
+   "desc": "evented I/O for V8 javascript - runtime executable",
+   "size_kb": 2672,
+   "section": "web"
+  },
+  "npm": {
+   "desc": "package manager for Node.js",
+   "size_kb": 3885,
+   "section": "web"
+  },
+  "python3-dev": {
+   "desc": "header files and a static library for Python (default)",
+   "size_kb": 156,
+   "section": "python"
+  },
+  "docker.io": {
+   "desc": "Linux container runtime",
+   "size_kb": 80705,
+   "section": "admin"
+  },
+  "docker-compose": {
+   "desc": "Define and run multi-container applications with Docker (program)",
+   "size_kb": 67728,
+   "section": "admin"
+  },
+  "code-oss": {
+   "desc": "Open Source package of vscode",
+   "size_kb": 2548690,
+   "section": "devel"
+  },
+  "make": {
+   "desc": "utility for directing compilation",
+   "size_kb": 1762,
+   "section": "devel"
+  },
+  "cmake": {
+   "desc": "cross-platform, open-source make system",
+   "size_kb": 59735,
+   "section": "devel"
+  },
+  "jq": {
+   "desc": "lightweight and flexible command-line JSON processor",
+   "size_kb": 135,
+   "section": "utils"
+  },
+  "httpie": {
+   "desc": "CLI, cURL-like tool for humans",
+   "size_kb": 404,
+   "section": "web"
+  },
+  "cherrytree": {
+   "desc": "hierarchical note taking application",
+   "size_kb": 11505,
+   "section": "editors"
+  },
+  "keepassxc": {
+   "desc": "Cross Platform Password Manager (transitional package)",
+   "size_kb": 80,
+   "section": "utils"
+  },
+  "flameshot": {
+   "desc": "Powerful yet simple-to-use screenshot software",
+   "size_kb": 3542,
+   "section": "graphics"
+  },
+  "remmina": {
+   "desc": "GTK+ Remote Desktop Client",
+   "size_kb": 983,
+   "section": "x11"
+  },
+  "filezilla": {
+   "desc": "Full-featured graphical FTP/FTPS/SFTP client",
+   "size_kb": 7367,
+   "section": "net"
+  },
+  "meld": {
+   "desc": "graphical tool to diff and merge files",
+   "size_kb": 3996,
+   "section": "gnome"
+  },
+  "vlc": {
+   "desc": "multimedia player and streamer",
+   "size_kb": 200,
+   "section": "video"
+  },
+  "kde-plasma-desktop": {
+   "desc": "KDE Plasma Desktop and minimal set of applications",
+   "size_kb": 10,
+   "section": "metapackages"
+  },
+  "kali-linux-default": {
+   "desc": "Kali's default toolset",
+   "size_kb": 14,
+   "section": "metapackages"
+  },
+  "kali-linux-large": {
+   "desc": "Kali's extended default tool selection",
+   "size_kb": 14,
+   "section": "metapackages"
+  }
+ }
+}

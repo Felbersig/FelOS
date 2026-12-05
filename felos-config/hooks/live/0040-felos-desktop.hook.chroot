@@ -1,0 +1,39 @@
+#!/bin/sh
+# Generate the FelOS look (system theme, icons, wallpapers, login, GRUB, Plymouth)
+# and the default user configuration in /etc/skel.
+set -e
+export FELOS_SHARE=/usr/share/felos
+
+python3 -m compileall -q /usr/lib/python3/dist-packages/felos || true
+
+# System-wide theme assets with the default palette (no update-grub inside the chroot)
+python3 -m felos.theme system --no-boot-update
+
+# Default panel layout (floating dock) for new users
+install -d /etc/skel/.config/xfce4
+HOME=/root python3 -m felos.layout export floating /etc/skel/.config/xfce4
+
+# Keyboard shortcuts: start from the Xfce defaults and add FelOS ones
+python3 /usr/lib/felos/build/merge-shortcuts.py \
+    /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml \
+    /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
+
+# Icon caches
+for d in /usr/share/icons/Papirus /usr/share/icons/Papirus-Dark /usr/share/icons/Papirus-FelOS /usr/share/icons/hicolor; do
+    [ -d "$d" ] && gtk-update-icon-cache -f -q "$d" 2>/dev/null || true
+done
+
+# Root gets the same shell setup
+cp -n /etc/skel/.zshrc /root/.zshrc 2>/dev/null || true
+chsh -s /usr/bin/zsh root || true
+
+# Our own "Install FelOS" launcher replaces Debian's Calamares entries
+rm -f /usr/share/applications/calamares-install-debian.desktop /etc/xdg/autostart/calamares-desktop-icon.desktop
+
+# Hide launchers that duplicate FelOS tools in the menu
+for f in xfce4-terminal-settings.desktop debian-uxterm.desktop debian-xterm.desktop; do
+    [ -e "/usr/share/applications/$f" ] && sed -i '/^NoDisplay=/d; /^\[Desktop Entry\]/a NoDisplay=true' "/usr/share/applications/$f"
+done
+
+# Desktop database for the new .desktop files
+update-desktop-database -q /usr/share/applications 2>/dev/null || true

@@ -1,0 +1,36 @@
+---
+componentName:  felos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 980px,640px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         FelOS
+    shortProductName:    FelOS
+    version:             rolling
+    shortVersion:        rolling
+    versionedName:       FelOS
+    shortVersionedName:  FelOS
+    bootloaderEntryName: FelOS
+    productUrl:          https://www.kali.org/
+    supportUrl:          https://www.kali.org/docs/
+    knownIssuesUrl:      https://bugs.kali.org/
+    releaseNotesUrl:     https://www.kali.org/releases/
+
+images:
+    productLogo:         "wordmark.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:               "show.qml"
+slideshowAPI:            2
+
+style:
+   SidebarBackground:        "#120E14"
+   SidebarText:              "#ECE6E9"
+   SidebarTextCurrent:       "#FFFFFF"
+   SidebarBackgroundCurrent: "#FA1E4E"

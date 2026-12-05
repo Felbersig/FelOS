@@ -1,0 +1,29 @@
+#!/bin/sh
+# felos-desktop postinst: rebuild what FelOS generates from its code on the system side
+# (login screen, GRUB theme, boot splash, default theme, icon caches).
+# Per-user files are refreshed by `felos-session --upgrade` (felos-update) or at next login.
+set -e
+
+case "$1" in
+    configure|abort-upgrade|abort-remove|abort-deconfigure) ;;
+    *) exit 0 ;;
+esac
+
+python3 -m compileall -q /usr/lib/python3/dist-packages/felos >/dev/null 2>&1 || true
+
+# ISO build (live-build chroot): the image hooks generate everything once all the
+# packages are installed.
+if ischroot -t 2>/dev/null; then
+    exit 0
+fi
+
+BOOT=
+[ -d /run/live/medium ] && BOOT=--no-boot-update      # live session: no GRUB/initramfs here
+echo "FelOS: regenerating the login screen, GRUB theme and boot splash"
+FELOS_SHARE=/usr/share/felos python3 -m felos.theme system $BOOT \
+    || echo "FelOS: the system theme could not be regenerated (run: sudo felos-theme system)"
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database -q /usr/share/applications || true
+fi
+exit 0

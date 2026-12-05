@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS Control Center
+GenericName=Appearance
+Comment=Accent color, layout, glass effects, wallpaper, icons
+Exec=felos-control
+Icon=felos-control
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;
+Keywords=theme;color;accent;layout;dock;effects;wallpaper;
+StartupNotify=true

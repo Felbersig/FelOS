@@ -1,0 +1,18 @@
+label live-@FLAVOUR@
+	menu label ^FelOS live
+	menu default
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@
+
+label live-forensic
+	menu label FelOS live (^forensic mode)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE@ noswap noautomount
+
+label live-@FLAVOUR@-failsafe
+	menu label FelOS live (^safe graphics)
+	linux @LINUX@
+	initrd @INITRD@
+	append @APPEND_LIVE_FAILSAFE@

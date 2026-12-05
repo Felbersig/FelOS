@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=FelOS Welcome
+Comment=First start assistant
+Exec=felos-welcome --autostart
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-Delay=3

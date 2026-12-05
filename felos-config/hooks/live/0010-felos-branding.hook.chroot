@@ -1,0 +1,41 @@
+#!/bin/sh
+# FelOS identity: os-release (diverted so Kali's base-files upgrades keep it), issue, lsb.
+set -e
+
+# release = year.month of the image (the package version is year.month.day.time)
+VERSION=$(cut -d. -f1,2 /usr/share/felos/version 2>/dev/null || date +%Y.%m)
+
+if ! dpkg-divert --list /usr/lib/os-release | grep -q felos; then
+    dpkg-divert --package felos-branding --divert /usr/lib/os-release.kali --rename --add /usr/lib/os-release
+fi
+cat > /usr/lib/os-release <<EOF
+PRETTY_NAME="FelOS $VERSION"
+NAME="FelOS"
+VERSION="$VERSION"
+VERSION_ID="$VERSION"
+VERSION_CODENAME=kali-rolling
+ID=felos
+ID_LIKE="kali debian"
+ANSI_COLOR="1;31"
+LOGO=felos
+HOME_URL="https://www.kali.org/"
+SUPPORT_URL="https://www.kali.org/docs/"
+BUG_REPORT_URL="https://bugs.kali.org/"
+EOF
+ln -sf ../usr/lib/os-release /etc/os-release
+
+for f in /etc/issue /etc/issue.net; do
+    dpkg-divert --list "$f" | grep -q felos || \
+        dpkg-divert --package felos-branding --divert "$f.kali" --rename --add "$f"
+done
+printf 'FelOS %s \\n \\l\n\n' "$VERSION" > /etc/issue
+printf 'FelOS %s\n' "$VERSION" > /etc/issue.net
+
+cat > /etc/lsb-release <<EOF
+DISTRIB_ID=FelOS
+DISTRIB_RELEASE=$VERSION
+DISTRIB_CODENAME=kali-rolling
+DISTRIB_DESCRIPTION="FelOS $VERSION"
+EOF
+
+echo felos > /etc/hostname

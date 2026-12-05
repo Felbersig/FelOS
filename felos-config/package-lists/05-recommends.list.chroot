@@ -1,0 +1,44 @@
+# The image is built with --apt-recommends false (lighter); these are the
+# recommended packages FelOS actually needs (found with host/builder/missing-recommends.sh).
+
+# live session (user creation, live tools)
+user-setup
+live-tools
+uuid-runtime
+
+# logind sessions (seat permissions for audio/devices, polkit "active" sessions)
+libpam-systemd
+libnss-systemd
+accountsservice
+rtkit
+systemd-cryptsetup
+util-linux-extra
+
+# networking / Wi-Fi
+wpasupplicant
+wireless-regdb
+dnsmasq-base
+
+# desktop plumbing
+at-spi2-core
+libgtk-3-bin
+gtk-update-icon-cache
+libfile-mimeinfo-perl
+gir1.2-xfconf-0
+gir1.2-libxfce4util-1.0
+eject
+usb.ids
+
+# Calamares (Qt6 QML slideshow, unpack)
+qml6-module-qtquick
+qml6-module-qtquick-window
+qml6-module-qtquick-layouts
+qml6-module-qtquick-controls
+qml6-module-qtqml-workerscript
+squashfs-tools
+
+# handy basics
+xxd
+patch
+manpages
+python3-psutil

@@ -1,0 +1,107 @@
+# FelOS - XFCE glass desktop
+xserver-xorg-core
+xserver-xorg-legacy
+xinit
+xauth
+x11-xserver-utils
+x11-utils
+xdotool
+wmctrl
+dbus-x11
+xclip
+xdg-utils
+xdg-user-dirs
+xdg-user-dirs-gtk
+# XFCE
+xfce4-session
+xfwm4
+xfdesktop4
+xfce4-panel
+xfce4-settings
+xfconf
+xfce4-appfinder
+xfce4-notifyd
+xfce4-power-manager
+xfce4-power-manager-plugins
+xfce4-pulseaudio-plugin
+xfce4-whiskermenu-plugin
+xfce4-docklike-plugin
+xfce4-genmon-plugin
+xfce4-xkb-plugin
+xfce4-clipman-plugin
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-screensaver
+thunar
+thunar-volman
+thunar-archive-plugin
+tumbler
+ffmpegthumbnailer
+mousepad
+ristretto
+engrampa
+atril
+gparted
+# login
+lightdm
+lightdm-gtk-greeter
+# compositor (glass effects)
+picom
+# terminal, browser
+kitty
+xfce4-terminal
+firefox-esr
+xcape
+libnotify-bin
+# network
+network-manager
+network-manager-applet
+nm-connection-editor
+network-manager-openvpn-gnome
+openvpn
+wireguard-tools
+# audio / bluetooth
+pipewire-audio
+pipewire-pulse
+wireplumber
+pavucontrol
+libspa-0.2-bluetooth
+bluez
+blueman
+# files / devices
+gvfs
+gvfs-backends
+gvfs-fuse
+udisks2
+# auth
+mate-polkit
+gnome-keyring
+libpam-gnome-keyring
+# look
+papirus-icon-theme
+adwaita-icon-theme
+hicolor-icon-theme
+gnome-themes-extra
+gtk2-engines-pixbuf
+fonts-inter
+fonts-jetbrains-mono
+fonts-dejavu-core
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-font-awesome
+librsvg2-common
+librsvg2-bin
+qt5-gtk-platformtheme
+qt6-gtk-platformtheme
+kali-menu
+# FelOS apps runtime (Python + GTK3 + VTE)
+python3-gi
+python3-gi-cairo
+python3-cairo
+python3-dbus
+gir1.2-gtk-3.0
+gir1.2-vte-2.91
+gir1.2-wnck-3.0
+gir1.2-notify-0.7
+gir1.2-rsvg-2.0
+python3-pil

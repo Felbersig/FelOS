@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>FelOS</vendor>
+  <action id="org.felos.tools.helper">
+    <description>Install or remove security tools</description>
+    <message>FelOS Tools needs your password to install or remove software</message>
+    <icon_name>felos-tools</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/felos/felos-tools-helper</annotate>
+  </action>
+  <action id="org.felos.theme.system">
+    <description>Apply the FelOS theme to the login screen and boot</description>
+    <message>Applying the colors to the login screen, GRUB and boot splash needs your password</message>
+    <icon_name>felos-control</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/felos-theme</annotate>
+  </action>
+</policyconfig>

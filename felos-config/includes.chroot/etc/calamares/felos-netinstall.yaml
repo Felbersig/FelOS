@@ -1,0 +1,11 @@
+- name: "KDE Plasma desktop (download)"
+  description: "Download KDE Plasma (about 1.5 GB, internet required) and make it the default session. Leave unchecked to keep the light Xfce glass desktop (works offline). Both stay available at the login screen."
+  selected: false
+  critical: false
+  expanded: true
+  packages:
+    - kde-plasma-desktop
+    - plasma-nm
+    - plasma-pa
+    - kde-spectacle
+    - kwin-x11

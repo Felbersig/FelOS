@@ -1,0 +1,20 @@
+#!/bin/sh
+# Calamares job: final APT sources (Kali rolling) and cleanup of the live medium source.
+CHROOT=$(mount | grep proc | grep calamares | awk '{print $3}' | sed -e "s#/proc##g")
+[ -n "$CHROOT" ] || { echo "target not found"; exit 1; }
+for path in /run/live/medium /run/initramfs/live; do
+    if mountpoint -q "$CHROOT$path" 2>/dev/null; then
+        umount "$CHROOT$path" || umount -l "$CHROOT$path"
+    fi
+done
+rm -f "$CHROOT/etc/apt/sources.list.d/felos-live-media.list"
+rmdir "$CHROOT/run/live/medium" "$CHROOT/run/live" 2>/dev/null || true
+cat > "$CHROOT/etc/apt/sources.list" <<'EOF'
+# FelOS uses the Kali rolling repositories
+deb http://http.kali.org/kali kali-rolling main contrib non-free non-free-firmware
+
+# Additional line for source packages
+# deb-src http://http.kali.org/kali kali-rolling main contrib non-free non-free-firmware
+EOF
+chroot "$CHROOT" apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=8 update >/dev/null 2>&1 || true
+exit 0

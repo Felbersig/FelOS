@@ -1,0 +1,22 @@
+#!/bin/sh
+# First KDE Plasma login: dark Breeze + FelOS accent, Papirus icons, FelOS wallpaper.
+STAMP="$HOME/.config/felos/plasma-setup-done"
+[ -e "$STAMP" ] && exit 0
+sleep 6
+ACC=$(python3 -c "from felos import settings as S; print(S.load()['accent'])" 2>/dev/null || echo '#FA1E4E')
+R=$(printf '%d' "0x$(echo "$ACC" | cut -c2-3)")
+G=$(printf '%d' "0x$(echo "$ACC" | cut -c4-5)")
+B=$(printf '%d' "0x$(echo "$ACC" | cut -c6-7)")
+KW=kwriteconfig6; command -v $KW >/dev/null || KW=kwriteconfig5
+command -v plasma-apply-colorscheme >/dev/null && plasma-apply-colorscheme BreezeDark
+$KW --file kdeglobals --group General --key AccentColor "$R,$G,$B"
+$KW --file kdeglobals --group General --key accentColorFromWallpaper false
+$KW --file kdeglobals --group Icons --key Theme Papirus-FelOS
+$KW --file kdeglobals --group General --key font "Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+$KW --file kdeglobals --group General --key fixed "JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+$KW --file kwinrc --group Plugins --key blurEnabled true
+$KW --file kwinrc --group Plugins --key contrastEnabled true
+WALL=$(ls -1t "$HOME"/.local/share/felos/wallpapers/*.png 2>/dev/null | head -n1)
+[ -n "$WALL" ] || WALL=/usr/share/felos/wallpapers/slash.png
+command -v plasma-apply-wallpaperimage >/dev/null && plasma-apply-wallpaperimage "$WALL"
+mkdir -p "$(dirname "$STAMP")" && touch "$STAMP"

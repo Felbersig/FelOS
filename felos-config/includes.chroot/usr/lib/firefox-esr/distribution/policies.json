@@ -1,0 +1,27 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DontCheckDefaultBrowser": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "NoDefaultBookmarks": true,
+    "FirefoxHome": { "Pocket": false, "SponsoredTopSites": false, "Highlights": false, "Snippets": false, "Locked": false },
+    "Preferences": {
+      "ui.systemUsesDarkTheme": { "Value": 1, "Status": "default" },
+      "layout.css.prefers-color-scheme.content-override": { "Value": 0, "Status": "default" },
+      "browser.theme.toolbar-theme": { "Value": 0, "Status": "default" },
+      "browser.tabs.drawInTitlebar": { "Value": false, "Status": "default" },
+      "browser.aboutConfig.showWarning": { "Value": false, "Status": "default" },
+      "network.captive-portal-service.enabled": { "Value": false, "Status": "default" },
+      "browser.urlbar.suggest.quicksuggest.sponsored": { "Value": false, "Status": "default" }
+    },
+    "ExtensionSettings": {
+      "foxyproxy@eric.h.jung": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/foxyproxy-standard/latest.xpi"
+      }
+    }
+  }
+}

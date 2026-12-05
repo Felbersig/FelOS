@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+# FelOS launcher
+import sys
+from felos.session import main
+sys.exit(main())

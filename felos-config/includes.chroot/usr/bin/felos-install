@@ -1,0 +1,16 @@
+#!/bin/sh
+# Start the FelOS installer (Calamares) from the live session.
+if ! grep -q "boot=live" /proc/cmdline; then
+    notify-send -a FelOS -i felos-install "FelOS is already installed" "The installer only runs from the live USB/ISO." 2>/dev/null
+    exit 0
+fi
+export QT_QPA_PLATFORMTHEME=gtk3
+export QT_AUTO_SCREEN_SCALE_FACTOR=1
+# same steps as Debian's calamares-install-debian (fstab of the live system out of the way)
+sudo -n mv /etc/fstab /etc/fstab.orig.calamares 2>/dev/null
+xhost +si:localuser:root >/dev/null 2>&1
+pkexec /usr/bin/calamares "$@"
+rc=$?
+xhost -si:localuser:root >/dev/null 2>&1
+[ -e /etc/fstab.orig.calamares ] && sudo -n mv /etc/fstab.orig.calamares /etc/fstab
+exit $rc

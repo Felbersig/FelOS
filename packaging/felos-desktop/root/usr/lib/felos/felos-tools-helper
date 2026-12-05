@@ -1,0 +1,131 @@
+#!/bin/bash
+# FelOS Tools privileged helper (run through pkexec or sudo).
+#   felos-tools-helper install pkg...
+#   felos-tools-helper remove pkg...
+#   felos-tools-helper update            # apt update
+#   felos-tools-helper upgrade           # apt update + full-upgrade
+#   felos-tools-helper install-deb FILE  # FelOS update (felos-desktop_*.deb only)
+# Output is line based; lines starting with "@@" are machine-readable progress:
+#   @@STAGE <text>   @@PROGRESS <0-100>   @@DONE <rc>
+set -o pipefail
+export DEBIAN_FRONTEND=noninteractive
+export LANG=C.UTF-8
+
+[ "$(id -u)" = 0 ] || { echo "must run as root"; exit 1; }
+cmd=${1:-}; shift || true
+
+if [ "$cmd" != install-deb ]; then
+    for p in "$@"; do
+        if ! [[ "$p" =~ ^[a-z0-9][a-z0-9+.-]{0,99}$ ]]; then
+            echo "invalid package name: $p"; echo "@@DONE 2"; exit 2
+        fi
+    done
+fi
+
+APT_OPTS=(-y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
+          -o APT::Status-Fd=3 -o Dpkg::Use-Pty=0)
+
+need_update() {
+    local lists=/var/lib/apt/lists
+    [ -n "$(ls -A $lists/*_Packages 2>/dev/null | head -n1)" ] || return 0
+    [ -n "$(find $lists -maxdepth 1 -name '*_Packages' -mmin -360 | head -n1)" ] || return 0
+    return 1
+}
+
+progress_filter() {
+    # APT status lines on fd 3 -> @@PROGRESS
+    # never exit early: apt would get SIGPIPE on its status fd
+    while IFS=: read -r kind _pkg pct desc; do
+        pct=${pct%%.*}
+        [[ "$pct" =~ ^[0-9]+$ ]] || continue
+        case "$kind" in
+            dlstatus) printf '@@PROGRESS %d\n@@STAGE Downloading %s\n' "$(( pct / 2 ))" "$desc" ;;
+            pmstatus) printf '@@PROGRESS %d\n@@STAGE %s\n' "$(( 50 + pct / 2 ))" "$desc" ;;
+        esac
+    done
+    cat >/dev/null
+}
+
+apt_update() {
+    echo "@@STAGE Refreshing package lists"
+    apt-get update -q 2>&1 | sed -u 's/^/  /'
+}
+
+preseed() {
+    # let members of the wireshark/kismet groups capture without root
+    debconf-set-selections <<'EOF'
+wireshark-common wireshark-common/install-setuid boolean true
+kismet-capture-common kismet-capture-common/install-setuid boolean true
+kismet-capture-common kismet-capture-common/install-users string
+macchanger macchanger/automatically_run boolean false
+EOF
+}
+
+post_install() {
+    command -v update-kali-menu >/dev/null && update-kali-menu >/dev/null 2>&1 || true
+    # add desktop users to useful groups created by tools
+    for grp in wireshark kismet; do
+        getent group "$grp" >/dev/null || continue
+        for u in $(getent group sudo | cut -d: -f4 | tr ',' ' ') ${PKEXEC_UID:+$(id -nu "$PKEXEC_UID")} ${SUDO_USER:-}; do
+            [ -n "$u" ] && id "$u" >/dev/null 2>&1 && usermod -a -G "$grp" "$u"
+        done
+    done
+}
+
+case "$cmd" in
+    install)
+        [ $# -gt 0 ] || { echo "@@DONE 0"; exit 0; }
+        need_update && apt_update
+        preseed
+        echo "@@STAGE Installing $# package(s)"
+        { apt-get install "${APT_OPTS[@]}" "$@" 3>&1 1>&4 2>&4 | progress_filter; } 4>&1
+        rc=${PIPESTATUS[0]}
+        if [ "$rc" != 0 ]; then
+            echo "@@STAGE Retrying after refreshing package lists"
+            apt_update
+            { apt-get install "${APT_OPTS[@]}" "$@" 3>&1 1>&4 2>&4 | progress_filter; } 4>&1
+            rc=${PIPESTATUS[0]}
+        fi
+        post_install
+        echo "@@PROGRESS 100"; echo "@@DONE $rc"; exit "$rc" ;;
+    remove)
+        [ $# -gt 0 ] || { echo "@@DONE 0"; exit 0; }
+        echo "@@STAGE Removing $# package(s)"
+        { apt-get remove "${APT_OPTS[@]}" "$@" 3>&1 1>&4 2>&4 | progress_filter; } 4>&1
+        rc=${PIPESTATUS[0]}
+        apt-get autoremove -y -q >/dev/null 2>&1 || true
+        post_install
+        echo "@@PROGRESS 100"; echo "@@DONE $rc"; exit "$rc" ;;
+    update)
+        apt_update; rc=$?; echo "@@DONE $rc"; exit "$rc" ;;
+    upgrade)
+        apt_update
+        echo "@@STAGE Upgrading the system"
+        { apt-get full-upgrade "${APT_OPTS[@]}" 3>&1 1>&4 2>&4 | progress_filter; } 4>&1
+        rc=${PIPESTATUS[0]}
+        echo "@@PROGRESS 100"; echo "@@DONE $rc"; exit "$rc" ;;
+    install-deb)
+        deb=${1:-}
+        if [ ! -f "$deb" ] || [ "${deb%.deb}" = "$deb" ]; then
+            echo "not a .deb file: $deb"; echo "@@DONE 2"; exit 2
+        fi
+        pkg=$(dpkg-deb -f "$deb" Package 2>/dev/null || true)
+        ver=$(dpkg-deb -f "$deb" Version 2>/dev/null || true)
+        if [ "$pkg" != felos-desktop ] || ! [[ "$ver" =~ ^[0-9][0-9A-Za-z.+~-]*$ ]]; then
+            echo "not a FelOS update package: $deb"; echo "@@DONE 2"; exit 2
+        fi
+        # private copy: apt reads it as _apt, and the user's file can't change under us
+        install -d -m 0755 /var/cache/felos
+        copy=/var/cache/felos/felos-desktop_${ver}_all.deb
+        install -m 0644 -- "$deb" "$copy"
+        echo "@@STAGE Installing FelOS $ver"
+        # scripts and data only: no daemon or library to restart, keep needrestart quiet
+        export NEEDRESTART_SUSPEND=1
+        { apt-get install "${APT_OPTS[@]}" --reinstall --allow-downgrades "$copy" 3>&1 1>&4 2>&4 | progress_filter; } 4>&1
+        rc=${PIPESTATUS[0]}
+        # keep the 3 newest packages (rollback: felos-update /var/cache/felos/<older>.deb)
+        ls -1t /var/cache/felos/felos-desktop_*_all.deb 2>/dev/null | tail -n +4 | xargs -r rm -f
+        echo "@@PROGRESS 100"; echo "@@DONE $rc"; exit "$rc" ;;
+    *)
+        echo "usage: $0 install|remove|update|upgrade [packages] | install-deb FILE"; exit 2 ;;
+esac

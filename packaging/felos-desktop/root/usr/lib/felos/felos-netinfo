@@ -1,0 +1,38 @@
+#!/bin/bash
+# xfce4-genmon script: shows the VPN IP when a tunnel is up, otherwise the LAN IP.
+# Click copies the IP to the clipboard.
+STATE="$HOME/.config/felos/state.json"
+ACC="#FA1E4E"
+[ -r "$STATE" ] && ACC=$(sed -n 's/.*"accent": *"\(#[0-9A-Fa-f]\{6\}\)".*/\1/p' "$STATE" | head -n1)
+[ -n "$ACC" ] || ACC="#FA1E4E"
+
+vpn_if=""; vpn_ip=""
+while read -r _ ifname _ addr _; do
+    case "$ifname" in tun*|tap*|wg*|ppp*|proton*|nordlynx*)
+        vpn_if=$ifname; vpn_ip=${addr%/*}; break ;;
+    esac
+done < <(ip -4 -o addr show 2>/dev/null)
+
+lan_ip=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="src"){print $(i+1); exit}}')
+lan_if=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for(i=1;i<=NF;i++) if($i=="dev"){print $(i+1); exit}}')
+
+if [ -n "$vpn_ip" ]; then
+    ip_show=$vpn_ip
+    echo "<txt><span foreground='$ACC' weight='bold'>● VPN</span> $vpn_ip </txt>"
+    echo "<tool>VPN $vpn_if: $vpn_ip
+LAN ${lan_if:-none}: ${lan_ip:-none}
+Click to copy the VPN IP</tool>"
+elif [ -n "$lan_ip" ]; then
+    ip_show=$lan_ip
+    echo "<txt><span foreground='#8A7F85' weight='bold'>● ${lan_if:-LAN}</span> $lan_ip </txt>"
+    echo "<tool>${lan_if}: $lan_ip
+No VPN tunnel
+Click to copy the IP</tool>"
+else
+    ip_show=""
+    echo "<txt><span foreground='#8A7F85'>● offline</span> </txt>"
+    echo "<tool>No network</tool>"
+fi
+if [ -n "$ip_show" ]; then
+    echo "<txtclick>/usr/lib/felos/felos-copy-ip $ip_show</txtclick>"
+fi
